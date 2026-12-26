@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Кето-книга рецептов</title>
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --surface: #ffffff;
+    --surface-2: #eef1ec;
+    --border: #dce2d8;
+    --text: #1c241d;
+    --text-muted: #5a675c;
+    --accent: #2f6f4e;
+    --accent-hover: #24583d;
+    --accent-soft: #e3f0e8;
+    --accent-text: #1d4d34;
+    --danger: #b83232;
+    --danger-soft: #fdeaea;
+    --warn-bg: #fef6e4;
+    --warn-text: #7c5210;
+    --shadow: 0 2px 10px rgba(20, 35, 24, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121714;
+    --surface: #1b221e;
+    --surface-2: #242e28;
+    --border: #2f3c34;
+    --text: #edf2ee;
+    --text-muted: #9eb0a2;
+    --accent: #4ca375;
+    --accent-hover: #5cb887;
+    --accent-soft: #1f372a;
+    --accent-text: #a9e6c4;
+    --danger: #e05c5c;
+    --danger-soft: #3a1f21;
+    --warn-bg: #352b17;
+    --warn-text: #f3ce7a;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Явные стили для всех кнопок и элементов управления (iOS Safari / Android Chrome / Desktop) */
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-soft {
+    background-color: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+  }
+
+  .btn-danger {
+    background-color: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+    -webkit-text-fill-color: var(--danger);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    background-color: var(--surface);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Закрепленная верхняя панель */
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .brand-count {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .top-actions button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  /* Панель калорийности и поиска */
+  .controls-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .plan-switcher {
+    display: inline-flex;
+    background-color: var(--surface-2);
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .plan-btn {
+    border: none;
+    background-color: transparent;
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+
+  .plan-btn.active {
+    background-color: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .search-input {
+    padding-left: 12px;
+    padding-right: 36px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    font-size: 16px;
+    display: none;
+  }
+
+  .search-clear.visible {
+    display: inline-flex;
+  }
+
+  /* Горизонтальные ленты чипов и категорий */
+  .scroll-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    border-radius: 999px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+  }
+
+  .chip.active {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    -webkit-text-fill-color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .cat-tab {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+  }
+
+  .cat-tab.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    font-weight: 600;
+  }
+
+  .cat-count {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-left: 2px;
+  }
+
+  /* Основной контейнер */
+  .main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 14px 80px;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .recipe-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+
+  .recipe-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 650;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .fav-btn {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .fav-btn.active {
+    background-color: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+    -webkit-text-fill-color: var(--danger);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .badge {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .badge-pdf {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .badge-calc {
+    background-color: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .kbju-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background-color: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    text-align: center;
+  }
+
+  .kbju-cell strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .kbju-cell span {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .matched-ings {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    line-height: 1.4;
+  }
+
+  .hl {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Пустое состояние */
+  .empty-state {
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    max-width: 480px;
+    margin: 24px auto;
+  }
+
+  .empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .empty-state p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Полноэкранный экран рецепта */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: var(--bg);
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .overlay.open {
+    display: flex;
+  }
+
+  .overlay-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .overlay-body {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 14px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .detail-title {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .detail-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+
+  .portion-group {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .portion-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+  }
+
+  .portion-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+
+  .detail-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .detail-section h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+
+  .ing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ing-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ing-item.checked {
+    opacity: 0.55;
+    text-decoration: line-through;
+  }
+
+  .ing-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    background-color: var(--surface);
+    color: var(--accent);
+  }
+
+  .ing-item.checked .ing-check {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .ing-qty {
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+
+  .steps-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps-list li {
+    padding-left: 4px;
+  }
+
+  .calc-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Модальное окно формы и импорта */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .checkbox-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    background-color: var(--surface);
+    position: relative;
+  }
+
+  .checkbox-label input[type="checkbox"]:checked {
+    background-color: var(--accent);
+  }
+
+  .checkbox-label input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    position: absolute;
+    left: 2px;
+    top: -2px;
+  }
+
+  .ing-editor-row {
+    display: grid;
+    grid-template-columns: 2fr 72px 72px 110px 34px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .ing-editor-row {
+      grid-template-columns: 1fr 64px 64px;
+    }
+  }
+
+  /* Кнопка Наверх */
+  .scroll-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 50;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+
+  .scroll-top-btn.visible {
+    display: inline-flex;
+  }
+
+  /* Тост-уведомление */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 100;
+    background-color: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<header class="sticky-header">
+  <div class="header-inner">
+    <div class="top-row">
+      <div class="brand">
+        <h1>Кето-книга рецептов</h1>
+        <span class="brand-count" id="totalBadge">97</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-primary" id="btnAddRecipe">+ Рецепт</button>
+        <button type="button" class="btn-soft" id="btnExport">Экспорт JSON</button>
+        <button type="button" class="btn-soft" id="btnImport">Импорт JSON</button>
+        <button type="button" class="btn-soft" id="btnTheme" title="Переключить тему">Тема</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="plan-switcher" role="group" aria-label="Калорийность рациона">
+        <button type="button" class="plan-btn active" data-plan="1400">1400 ккал</button>
+        <button type="button" class="plan-btn" data-plan="1600">1600 ккал</button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по продуктам или названию (например: говяжья печень, грибы)...">
+        <button type="button" id="searchClear" class="search-clear" aria-label="Очистить поиск">×</button>
+      </div>
+    </div>
+
+    <div class="scroll-row" id="quickChips"></div>
+    <div class="scroll-row" id="categoryTabs"></div>
+    <div class="scroll-row" id="filterChips"></div>
+  </div>
+</header>
+
+<main class="main-container">
+  <div class="status-bar">
+    <span id="resultsInfo">Показано рецептов: 0</span>
+    <span id="planHint">План: 1400 ккал (2 приема по ~700 ккал)</span>
+  </div>
+  <div class="recipes-grid" id="recipesGrid"></div>
+  <div id="emptyContainer"></div>
+</main>
+
+<!-- Экран рецепта -->
+<div class="overlay" id="recipeOverlay" aria-hidden="true">
+  <div class="overlay-header">
+    <button type="button" class="btn-primary" id="btnBackToList">← Назад к поиску</button>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button type="button" class="fav-btn" id="detailFavBtn" aria-label="В избранное">♡</button>
+      <button type="button" class="btn-soft" id="detailEditBtn">Редактировать</button>
+      <button type="button" class="btn-danger" id="detailDeleteBtn" style="display:none;">Удалить</button>
+      <button type="button" class="btn-soft" id="detailResetBtn" style="display:none;">Сбросить изменения</button>
+    </div>
+  </div>
+  <div class="overlay-body" id="detailBody"></div>
+</div>
+
+<!-- Модальное окно добавления/редактирования рецепта -->
+<div class="modal-backdrop" id="editorModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="editorTitle">Новый рецепт</h2>
+      <button type="button" class="btn-soft" id="editorClose">×</button>
+    </div>
+
+    <form id="recipeForm" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="editId">
+      <div class="field">
+        <label for="fTitle">Название рецепта</label>
+        <input type="text" id="fTitle" required placeholder="Например: кето-чизкейк без сахара">
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fCat">Категория</label>
+          <select id="fCat">
+            <option value="Горячие блюда">Горячие блюда</option>
+            <option value="Салаты">Салаты</option>
+            <option value="Супы">Супы</option>
+            <option value="Завтраки и омлеты">Завтраки и омлеты</option>
+            <option value="Паштеты и закуски">Паштеты и закуски</option>
+            <option value="Десерты и выпечка">Десерты и выпечка</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fBase">Базовый план</label>
+          <select id="fBase">
+            <option value="1400">1400 ккал (~700/прием)</option>
+            <option value="1600">1600 ккал (~800/прием)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <label class="checkbox-label"><input type="checkbox" id="fDairyFree"> без молочки</label>
+        <label class="checkbox-label"><input type="checkbox" id="fOffal"> субпродукты</label>
+      </div>
+
+      <div class="form-grid">
+        <div class="field"><label for="fKcal">Ккал (1 прием)</label><input type="number" id="fKcal" min="50" max="2000" value="700" required></div>
+        <div class="field"><label for="fProt">Белки (г)</label><input type="number" id="fProt" min="0" max="200" value="35" required></div>
+        <div class="field"><label for="fFat">Жиры (г)</label><input type="number" id="fFat" min="0" max="200" value="55" required></div>
+        <div class="field"><label for="fCarb">Углеводы (г)</label><input type="number" id="fCarb" min="0" max="100" value="10" required></div>
+      </div>
+
+      <div class="field">
+        <label>Ингредиенты (роль нужна для кето-пересчета)</label>
+        <div id="ingEditorList"></div>
+        <button type="button" class="btn-soft" id="btnAddIngRow" style="align-self:flex-start;">+ Добавить продукт</button>
+      </div>
+
+      <div class="field">
+        <label for="fSteps">Шаги приготовления (каждый шаг с новой строки)</label>
+        <textarea id="fSteps" rows="5" required placeholder="1. Подготовить продукты&#10;2. Обжарить на топленом масле"></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn-soft" id="editorCancel">Отмена</button>
+        <button type="submit" class="btn-primary">Сохранить рецепт</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модальное окно импорта JSON -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal-card" style="max-width:460px;">
+    <div class="modal-header">
+      <h2>Импорт базы JSON</h2>
+      <button type="button" class="btn-soft" id="importClose">×</button>
+    </div>
+    <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Выберите файл резервной копии (.json) и режим загрузки.</p>
+    <input type="file" id="importFile" accept=".json,application/json">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+      <button type="button" class="btn-soft" id="btnImportMerge">Добавить к текущим</button>
+      <button type="button" class="btn-danger" id="btnImportReplace">Заменить базу</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно подтверждения (вместо confirm) -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-card" style="max-width:400px;">
+    <div class="modal-header">
+      <h2 id="confirmTitle">Подтверждение</h2>
+    </div>
+    <p id="confirmText" style="margin:0;font-size:14px;color:var(--text-muted);"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn-soft" id="confirmNo">Отмена</button>
+      <button type="button" class="btn-danger" id="confirmYes">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="scroll-top-btn" id="scrollTopBtn">↑ Наверх</button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'keto_book_v2';
+  const LEGACY_STORAGE_KEY = 'keto_book_v1';
+  const CATEGORIES = ['Все', 'Горячие блюда', 'Салаты', 'Супы', 'Завтраки и омлеты', 'Паштеты и закуски', 'Десерты и выпечка'];
+  const QUICK_PRODUCTS = ['говяжья печень', 'куриная печень', 'сердечки', 'индейка', 'говядина', 'свинина', 'курица', 'горбуша', 'семга', 'скумбрия', 'креветки', 'мидии', 'авокадо', 'брокколи', 'кабачок', 'цветная капуста', 'квашеная капуста', 'бекон'];
+  const EXTRA_FILTERS = [
+    { key: 'dairyFree', label: 'Без молочки' },
+    { key: 'offal', label: 'Субпродукты' },
+    { key: 'fav', label: 'Избранное' },
+    { key: 'custom', label: 'Мои рецепты' }
+  ];
+
+  // Компактная база всех 97 рецептов (1400 и 1600 ккал)
+  // Формат: { id, t: title, c: category, df: dairyFree, of: offal, b: basePlan, src?: sourceLabel, ex: {1400:[k,p,f,c], 1600?:[k,p,f,c]}, i: [[name, qty, unit, role, qty1600?], ...], s: [steps] }
+  const BUILT_IN_RECIPES = [
+    // === ГРУППА 1: МЕНЮ 1 (ТОЧНЫЕ ДАННЫЕ 1400 И 1600 ИЗ PDF) ===
+    { id:'b1', t:'Паштет-риет из горбуши, хлеб из псиллиума и овощной салат', c:'Паштеты и закуски', df:true, of:false, b:1400, ex:{1400:[700,36,54,17],1600:[805,42,62,17]},
+      i:[['яйцо для риета',1,'шт','p',2],['горбуша консервированная в собств. соку',100,'г','p'],['топленое или сливочное масло',20,'г','f',23],['яйцо для хлеба',1,'шт','p'],['псиллиум в шелухе',10,'г','v'],['кабачок',100,'г','v'],['соленый огурец',50,'г','v'],['зелень',15,'г','v'],['оливковое масло',15,'г','f'],['яблочный уксус',1,'ст.л.','v'],['чеснок',2,'зуб.','v'],['кунжут',4,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Сварить яйца вкрутую, пюрировать с горбушей, топленым маслом, солью и специями.','Для хлеба смешать яйцо, псиллиум, соль и специи, дать постоять 10 мин, сформировать булочку и выпекать при 170-180°C около 30 мин.','Нарезать кабачок и огурец овощерезкой на спагетти, добавить зелень, заправить оливковым маслом, яблочным уксусом, чесноком, солью и кунжутом.'] },
+
+    { id:'b2', t:'Тефтели из индейки в томатном соусе с салатом из рукколы и авокадо', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,37,57,15],1600:[800,43,66,15]},
+      i:[['индейка (бедро)',170,'г','p',200],['лук репчатый',15,'г','v'],['цветная капуста',50,'г','v'],['топленое масло',15,'г','f',20],['протертые томаты',50,'г','v'],['вода',70,'мл','v'],['руккола',50,'г','v'],['огурец',50,'г','v'],['авокадо',45,'г','f'],['оливковое масло',15,'г','f'],['яблочный уксус',1,'ст.л.','v'],['сухие травы, соль и специи',0,'по вкусу','v']],
+      s:['Цветную капусту натереть, индейку и лук пропустить через мясорубку, смешать, посолить, хорошо отбить фарш.','Сформировать шарики, выложить в форму с топленым маслом, залить соусом из протертых томатов, воды и трав, запекать при 180°C около 40 мин.','Смешать рукколу, огурец и авокадо, заправить оливковым маслом и яблочным уксусом.'] },
+
+    { id:'b3', t:'Бефстроганов из говядины со сметаной и «рисом» из брокколи', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[700,36,58,13],1600:[810,38,67,13]},
+      i:[['говядина (мякоть бедра)',190,'г','p',200],['лук репчатый',15,'г','v'],['топленое масло',10,'г','f',15],['сметана 20%',30,'г','f'],['брокколи',170,'г','v'],['оливковое масло',5,'г','f',10],['чеснок, соль и специи',0,'по вкусу','v']],
+      s:['Говядину нарезать на стейки, отбить, посолить и нарезать тонкими полосками.','Обжарить на раскаленной сковороде с топленым маслом, добавить лук и немного воды, тушить под крышкой 40-60 мин.','Добавить сметану и чеснок, тушить 10 мин.','Брокколи отварить, натереть на крупной терке или измельчить, полить оливковым маслом.'] },
+
+    { id:'b4', t:'Бефстроганов из говядины со сметаной и спагетти из кабачка', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[700,33,58,10],1600:[790,35,67,10]},
+      i:[['говядина (мякоть бедра)',190,'г','p',200],['лук репчатый',15,'г','v'],['топленое масло',10,'г','f',15],['сметана 20%',30,'г','f'],['кабачок',170,'г','v'],['оливковое масло',7,'г','f',10],['чеснок, соль и специи',0,'по вкусу','v']],
+      s:['Говядину отбить, нарезать полосками, обжарить на топленом масле, добавить лук и воду, тушить под крышкой 40-60 мин.','Добавить сметану и чеснок, тушить 10 мин.','Кабачок нарезать овощерезкой на спагетти и обжарить с чесноком и оливковым маслом 3-4 мин.'] },
+
+    { id:'b5', t:'Рыбная запеканка с кабачком и авокадо', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,37,54,14],1600:[790,48,60,15]},
+      i:[['рыба треска или морской окунь (филе)',140,'г','p',160],['яйцо',2,'шт','p',3],['кабачок',150,'г','v'],['топленое масло',20,'г','f'],['авокадо',50,'г','f',60],['кунжут',3,'г','f'],['оливковое масло',15,'г','f'],['зелень',10,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Филе рыбы нарезать кусочками, кабачок натереть.','Взболтать яйца с растопленным топленым маслом и специями.','Выложить рыбу и кабачок в форму, залить яйцами, накрыть фольгой, запекать при 180°C около 30 мин.','Подавать с авокадо, кунжутом, оливковым маслом и свежей зеленью.'] },
+
+    { id:'b6', t:'Отбивные из свинины с луком, стручковой фасолью и шпинатом', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,33,59,13],1600:[810,37,70,13]},
+      i:[['свинина (окорок)',180,'г','p',200],['лук репчатый',15,'г','v'],['топленое масло',10,'г','f',15],['стручковая фасоль',100,'г','v'],['шпинат',50,'г','v'],['зелень',15,'г','v'],['оливковое масло',13,'г','f',15],['кунжут',3,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Свинину нарезать стейками, отбить, посолить, обжарить с двух сторон на топленом масле, добавить лук и дотушить.','Фасоль и шпинат потушить до готовности, добавить зелень, полить оливковым маслом и посыпать кунжутом.'] },
+
+    { id:'b7', t:'Фриттата со свининой, стручковой фасолью и шпинатом', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[705,33,59,12],1600:[800,40,67,12]},
+      i:[['свинина (окорок)',100,'г','p',140],['лук репчатый',10,'г','v'],['топленое масло',15,'г','f'],['яйца',2,'шт','p'],['стручковая фасоль',100,'г','v'],['шпинат',50,'г','v'],['зелень',15,'г','v'],['оливковое масло',15,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Свинину нарезать полосками, обжарить на топленом масле, добавить лук и довести до готовности.','Добавить нарезанную фасоль и шпинат.','Взбить яйца со специями, залить мясо с овощами, готовить под крышкой на слабом огне.','Полить оливковым маслом и добавить зелень.'] },
+
+    { id:'b8', t:'Рассольник с куриными желудками, сердечками и брокколи', c:'Супы', df:false, of:true, b:1400, ex:{1400:[700,33,57,14],1600:[800,40,66,14]},
+      i:[['куриные желудки',80,'г','p',100],['куриные сердечки',80,'г','p',100],['лук репчатый',15,'г','v'],['брокколи',130,'г','v'],['соленые огурцы',70,'г','v'],['топленое масло',17,'г','f',23],['лавровый лист',1,'шт','v'],['петрушка',10,'г','v'],['оливковое масло',20,'г','f'],['сметана 20%',25,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Отварить желудки и сердечки в подсоленной воде с лавровым листом 1 час, процедить бульон.','Лук и соленые огурцы обжарить на топленом масле.','В кипящий бульон добавить брокколи, субпродукты и зажарку, варить 4-5 мин.','Полить оливковым маслом, посыпать зеленью, подавать со сметаной.'] },
+
+    { id:'b9', t:'Бигус с куриными желудками, сердечками и белокочанной капустой', c:'Горячие блюда', df:true, of:true, b:1400, ex:{1400:[700,39,56,13],1600:[790,46,63,13]},
+      i:[['куриные желудки',100,'г','p',120],['куриные сердечки',100,'г','p',120],['лук репчатый',15,'г','v'],['топленое масло',20,'г','f'],['капуста белокочанная',170,'г','v'],['зелень',20,'г','v'],['оливковое масло',17,'г','f',20],['соль и специи',0,'по вкусу','v']],
+      s:['Отварить желудки и сердечки 1 час, остудить и нарезать.','Обжарить субпродукты на топленом масле с луком.','Добавить нашинкованную капусту, тушить под крышкой до готовности, помешивая.','Полить оливковым маслом и посыпать зеленью.'] },
+
+    { id:'b10', t:'Омлет с кабачками, креветками и зеленью', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[700,37,55,12],1600:[800,43,62,12]},
+      i:[['яйца',2,'шт','p',3],['креветки очищенные',120,'г','p'],['лук репчатый',10,'г','v'],['кабачок',170,'г','v'],['топленое масло',20,'г','f',23],['оливковое масло',20,'г','f'],['петрушка',15,'г','v'],['кунжут',4,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Нарезать кабачок соломкой, обжарить с луком на топленом масле до полуготовности.','Смешать яйца с нарезанными креветками и специями, залить кабачки, готовить под крышкой на минимальном огне около 8 мин.','Полить оливковым маслом, посыпать кунжутом и зеленью.'] },
+
+    { id:'b11', t:'Тушеная свинина с салатом из шпината и морской капусты', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,34,58,12],1600:[800,38,67,12]},
+      i:[['свинина (окорок)',180,'г','p',200],['лук репчатый',15,'г','v'],['топленое масло',10,'г','f',15],['чеснок',0,'по вкусу','v'],['шпинат',70,'г','v'],['огурец',100,'г','v'],['морская капуста сухая',10,'г','v'],['оливковое масло',13,'г','f'],['яблочный уксус',2,'ст.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Свинину нарезать кусочками, обжарить с луком на топленом масле, добавить немного воды и тушить под крышкой до готовности.','Замочить сухую морскую капусту по инструкции, смешать со шпинатом и огурцом, заправить оливковым маслом и яблочным уксусом.'] },
+
+    { id:'b12', t:'Лазанья с кабачком и говяжьим фаршем', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[700,35,56,13],1600:[805,40,66,13]},
+      i:[['говяжий фарш',150,'г','p',180],['лук',15,'г','v'],['топленое масло',10,'г','f',15],['томатная паста',20,'г','v'],['кабачок',150,'г','v'],['яйцо',1,'шт','p'],['сыр',10,'г','f'],['оливковое масло',10,'г','f'],['чеснок, базилик, соль и специи',0,'по вкусу','v']],
+      s:['Кабачок нарезать вдоль тонкими слайсами.','Фарш обжарить с топленым маслом, луком и специями, добавить томатную пасту и немного воды.','Выложить в форму слоями: кабачки, половина фарша, кабачки, вторая половина фарша, кабачки.','Залить смесью яйца и тертого сыра, запекать при 170°C 35-40 мин. Полить оливковым маслом, добавить базилик.'] },
+
+    { id:'b13', t:'Запеченная горбуша (форель) с зеленым соусом и брокколи с чесноком', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,39,55,13],1600:[795,45,63,13]},
+      i:[['горбуша или форель',160,'г','p',190],['брокколи',170,'г','v'],['топленое масло',23,'г','f',25],['оливковое масло',20,'г','f',23],['цедра лимона',0.5,'ст.л.','v'],['сок лимона',1,'ст.л.','v'],['зелень (петрушка, базилик)',15,'г','v'],['кунжут',3,'г','f'],['чеснок, соль и специи',0,'по вкусу','v']],
+      s:['Брокколи приварить 2 мин, перемешать с растопленным топленым маслом и чесноком.','Выложить рыбу и брокколи в форму, запекать при 180°C 25-30 мин.','Пробить блендером оливковое масло, цедру, сок лимона, чеснок и зелень. Подать с соусом и кунжутом.'] },
+
+    { id:'b14', t:'Яичный ролл со слабосоленой горбушей/форелью, авокадо и листовым салатом', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[700,33,59,13],1600:[805,42,67,13]},
+      i:[['яйца',2,'шт','p'],['топленое масло',10,'г','f',15],['горбуша или форель слабосоленая',80,'г','p',120],['оливковое масло для рыбы',5,'г','f'],['авокадо',80,'г','f'],['огурец',70,'г','v'],['руккола',50,'г','v'],['оливковое масло для салата',15,'г','f'],['сок и цедра лимона',0,'по вкусу','v'],['кунжут',3,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Взболтать яйца со специями и пожарить яичный блин на топленом масле под крышкой.','Выложить на блин слабосоленую рыбу и авокадо, свернуть роллом.','Смешать рукколу и огурец, заправить оливковым маслом, соком и цедрой лимона, посыпать кунжутом.'] },
+
+    { id:'b15', t:'Тушеная свинина с «рисом» из брокколи', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,34,58,12],1600:[795,39,67,12]},
+      i:[['свинина (окорок)',180,'г','p',200],['лук',15,'г','v'],['топленое масло',10,'г','f',15],['чеснок',2,'зуб.','v'],['брокколи',160,'г','v'],['оливковое масло',15,'г','f'],['зелень',10,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Свинину нарезать кусочками, обжарить с луком на топленом масле, добавить немного воды и тушить под крышкой до готовности.','Брокколи отварить, измельчить на терке до состояния «риса», полить оливковым маслом и добавить зелень.'] },
+
+    { id:'b16', t:'Шакшука со шпинатом, кабачком и говяжьим фаршем', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[700,35,57,12],1600:[800,41,65,12]},
+      i:[['говяжий фарш',120,'г','p'],['лук',15,'г','v'],['топленое масло',10,'г','f',13],['томатная паста',20,'г','v'],['кабачок',70,'г','v'],['шпинат',50,'г','v'],['яйца',2,'шт','p',3],['оливковое масло',15,'г','f'],['петрушка',10,'г','v'],['чеснок, соль и специи',0,'по вкусу','v']],
+      s:['Обжарить фарш с луком на топленом масле, добавить томатную пасту, немного воды, шпинат и кубики кабачка, тушить до мягкости.','Вбить яйца, готовить на слабом огне до схватывания белка.','Полить оливковым маслом и посыпать зеленью.'] },
+
+    { id:'b17', t:'Щи с курицей и квашеной капустой', c:'Супы', df:false, of:false, b:1400, ex:{1400:[700,36,57,11],1600:[800,40,68,11]},
+      i:[['куриное бедро',190,'г','p',220],['лук',15,'г','v'],['топленое масло',10,'г','f',15],['квашеная капуста',170,'г','v'],['оливковое масло',15,'г','f'],['петрушка',15,'г','v'],['чеснок',2,'зуб.','v'],['сметана 25%',25,'г','f'],['паприка, соль и специи',0,'по вкусу','v']],
+      s:['Сварить куриное бедро, процедить бульон.','Обжарить лук на топленом масле.','В кипящий бульон добавить квашеную капусту, курицу, лук и паприку, варить несколько минут.','Полить оливковым маслом, добавить зелень, чеснок и сметану.'] },
+
+    { id:'b18', t:'Тушеная говяжья печень с грибами, луком и пюре из цветной капусты', c:'Горячие блюда', df:true, of:true, b:1400, ex:{1400:[700,39,54,15],1600:[800,44,65,15]},
+      i:[['печень говяжья',190,'г','p',210],['шампиньоны',70,'г','v'],['лук репчатый',15,'г','v'],['топленое масло',25,'г','f',30],['цветная капуста',170,'г','v'],['петрушка',15,'г','v'],['оливковое масло',20,'г','f',25],['кунжут',3,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['На топленом масле обжарить лук до прозрачности и грибы.','Добавить нарезанную говяжью печень и специи, тушить под крышкой на медленном огне 7 мин (при необходимости добавить до 50 мл воды).','Отварить цветную капусту и пюрировать блендером. Полить оливковым маслом, посыпать зеленью и кунжутом.'] },
+
+    { id:'b19', t:'Паштет из говяжьей печени с грибами и лепешки из цветной капусты с сыром', c:'Десерты и выпечка', df:false, of:true, b:1400, ex:{1400:[700,43,53,14],1600:[800,45,64,14]},
+      i:[['печень говяжья',150,'г','p',160],['шампиньоны',50,'г','v'],['лук репчатый',15,'г','v'],['топленое масло',25,'г','f',30],['цветная капуста',150,'г','v'],['сыр',20,'г','f'],['яйцо',1,'шт','p'],['кунжут',3,'г','f'],['петрушка',15,'г','v'],['оливковое масло',10,'г','f',15],['соль и специи',0,'по вкусу','v']],
+      s:['Обжарить лук и грибы на топленом масле, добавить нарезанную говяжью печень, тушить под крышкой 7 мин, затем пюрировать блендером в паштет.','Натереть цветную капусту и сыр, смешать с яйцом и специями, выложить на пергамент, посыпать кунжутом и запекать при 180°C около 30 мин. Подавать с оливковым маслом и зеленью.'] },
+
+    { id:'b20', t:'Салат с курицей, рукколой и авокадо', c:'Салаты', df:true, of:false, b:1400, ex:{1400:[700,29,63,13],1600:[800,36,71,13]},
+      i:[['куриное бедро',150,'г','p',190],['топленое масло',15,'г','f'],['лук репчатый',15,'г','v'],['авокадо',70,'г','f'],['огурец',100,'г','v'],['руккола',50,'г','v'],['оливковое масло',15,'г','f',17],['яблочный уксус',1,'ст.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Обжарить куриное бедро на топленом масле со специями и нарезать кусочками.','Лук тонко нарезать и ошпарить кипятком, остудить.','Соединить курицу, лук, авокадо, огурец и рукколу, заправить оливковым маслом и яблочным уксусом.'] },
+
+    // === ГРУППА 2: МЕНЮ 2 (ТОЧНЫЕ ДАННЫЕ 1400 ИЗ PDF, 1600 - КЕТО-ПЕРЕСЧЕТ) ===
+    { id:'b21', t:'Фаршированные яйца печенью трески и салат с рукколой и мидиями', c:'Паштеты и закуски', df:true, of:true, b:1400, ex:{1400:[700,33,60,10]},
+      i:[['яйца',2,'шт','p'],['печень трески натуральная',40,'г','f'],['мидии очищенные',80,'г','p'],['топленое масло',5,'г','f'],['шпинат',50,'г','v'],['руккола',50,'г','v'],['огурец',100,'г','v'],['оливковое масло',15,'г','f'],['чеснок',0,'по вкусу','v'],['сок лимона',0,'по вкусу','v'],['кунжут',4,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Яйца сварить вкрутую, желтки смешать с печенью трески и специями, нафаршировать белки.','Мидии обжарить на топленом масле с чесноком 2-3 мин.','Смешать шпинат, рукколу, огурец и мидии, заправить оливковым маслом и лимонным соком, посыпать кунжутом.'] },
+
+    { id:'b22', t:'Фаршированная свиная вырезка с орехами, тимьяном и салатом с авокадо и сыром', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[705,34,59,11]},
+      i:[['свиная вырезка',160,'г','p'],['лук репчатый',15,'г','v'],['свежий тимьян',0,'по вкусу','v'],['грецкий орех',10,'г','f'],['топленое масло',15,'г','f'],['листья салата',50,'г','v'],['огурец',50,'г','v'],['помидор черри',50,'г','v'],['авокадо',40,'г','f'],['оливковое масло',10,'г','f'],['сок лимона',0,'по вкусу','v'],['сыр твердый',10,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Вырезку разрезать по спирали в пласт, отбить, посолить, выложить 10 г топленого масла, тимьян и измельченный орех, свернуть рулетом и перевязать.','Обжарить со всех сторон на 5 г масла, запекать при 180°C около 30 мин, затем завернуть в фольгу.','Собрать салат из листьев, огурца, черри и авокадо, заправить маслом и лимоном, посыпать тертым сыром.'] },
+
+    { id:'b23', t:'Куриные мясные гнезда с грибами, сметаной и тушеной капустой', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[700,39,56,14]},
+      i:[['фарш куриного бедра',160,'г','p'],['лук репчатый',15,'г','v'],['шампиньоны',50,'г','v'],['топленое масло',10,'г','f'],['яйцо',1,'шт','p'],['сметана 25%',25,'г','f'],['капуста белокочанная',150,'г','v'],['оливковое масло',10,'г','f'],['петрушка и укроп',15,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Отбить фарш со специями, выложить на пергамент гнездами (придавив середину дном стакана).','Обжарить грибы и лук на топленом масле, выложить в гнезда, залить смесью яйца и сметаны, запекать при 180°C около 40 мин.','Отдельно потушить капусту с оливковым маслом и зеленью.'] },
+
+    { id:'b24', t:'Отбивные из куриных сердечек с теплым салатом из овощей', c:'Горячие блюда', df:true, of:true, b:1400, ex:{1400:[700,32,59,11]},
+      i:[['куриные сердечки',190,'г','p'],['топленое масло',25,'г','f'],['стручковая фасоль',50,'г','v'],['лук репчатый',10,'г','v'],['кабачок',50,'г','v'],['болгарский перец',50,'г','v'],['листья салата',50,'г','v'],['оливковое масло',10,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Сердечки разрезать книжкой, отбить, обжарить на 15 г топленого масла строго по 3 мин с каждой стороны (иначе станут жесткими).','На 10 г масла обжарить лук, кабачок, перец и стручковую фасоль.','Сбрызнуть листья салата оливковым маслом и соединить с теплыми овощами.'] },
+
+    { id:'b25', t:'Салат с печенью трески, мидиями и овощами', c:'Салаты', df:true, of:true, b:1400, ex:{1400:[710,36,60,11]},
+      i:[['печень трески',40,'г','f'],['мидии очищенные',100,'г','p'],['яйца вареные',2,'шт','p'],['огурец',50,'г','v'],['брокколи',50,'г','v'],['авокадо',50,'г','f'],['оливковое масло или масло от печени трески',15,'г','f'],['листья салата',40,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Отварить брокколи и мидии в подсоленной воде.','Нарезать кубиком огурец, печень трески, яйца, брокколи и авокадо, добавить мидии.','Заправить маслом, выложить на листья салата.'] },
+
+    { id:'b26', t:'Томленая говядина в духовке с пюре из брокколи', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,34,58,14]},
+      i:[['говядина (мякоть бедра)',180,'г','p'],['топленое масло',15,'г','f'],['болгарский перец',50,'г','v'],['розмарин',1,'веточка','v'],['чеснок',1,'зуб.','v'],['брокколи',150,'г','v'],['оливковое масло',10,'г','f'],['зелень',10,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Натереть говядину специями, быстро обжарить со всех сторон на 5 г масла.','Переложить в форму, добавить 10 г масла, перец, розмарин, чеснок и 1/3 ст. воды, накрыть фольгой и томить 4 часа при 150°C (удобно делать заготовкой).','Отварить и пюрировать брокколи, полить оливковым маслом, добавить зелень.'] },
+
+    { id:'b27', t:'Фриттата с рыбными фрикадельками из горбуши/форели, шпинатом и салатом', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[700,39,55,11]},
+      i:[['филе горбуши или форели',100,'г','p'],['топленое масло',22,'г','f'],['яйца',2,'шт','p'],['шпинат',50,'г','v'],['руккола',50,'г','v'],['огурец',50,'г','v'],['помидор черри',50,'г','v'],['зелень',35,'г','v'],['оливковое масло',15,'г','f'],['кунжут',3,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Пропустить рыбу через мясорубку, вмешать 7 г растопленного масла, 15 г зелени и специи, сформировать фрикадельки и охладить 15-20 мин.','Обжарить на 15 г масла, добавить шпинат, залить взболтанными яйцами и довести под крышкой.','Собрать салат из рукколы, огурца, черри и зелени, заправить оливковым маслом и кунжутом.'] },
+
+    { id:'b28', t:'Суп с томленой говядиной, перцем, фасолью и «рисом» из брокколи', c:'Супы', df:true, of:false, b:1400, ex:{1400:[700,34,58,15]},
+      i:[['говядина (мякоть)',180,'г','p'],['топленое масло',15,'г','f'],['болгарский перец',50,'г','v'],['розмарин',1,'веточка','v'],['чеснок',1,'зуб.','v'],['брокколи',80,'г','v'],['стручковая фасоль',80,'г','v'],['оливковое масло',10,'г','f'],['зелень',10,'г','v'],['кунжут',2,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Использовать заготовку томленой рваной говядины (4 часа при 150°C с перцем, розмарином и чесноком).','В кипящую воду добавить рваную говядину, измельченную брокколи и стручковую фасоль, варить до готовности капусты.','Полить оливковым маслом, посыпать зеленью и кунжутом.'] },
+
+    { id:'b29', t:'Рыбные фрикадельки из горбуши/форели в сметанно-шпинатном соусе с пюре из цветной капусты', c:'Горячие блюда', df:false, of:false, b:1400, ex:{1400:[700,40,55,13]},
+      i:[['филе горбуши или форели',170,'г','p'],['зелень',15,'г','v'],['топленое масло',27,'г','f'],['лук репчатый',15,'г','v'],['шпинат',30,'г','v'],['сметана 25%',25,'г','f'],['цветная капуста',150,'г','v'],['оливковое масло',10,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Рыбу измельчить, смешать с 12 г топленого масла, зеленью и специями, сформировать фрикадельки, охладить 15-20 мин, обжарить на 10 г масла и довести под крышкой.','Для соуса обжарить лук и шпинат на 5 г масла, добавить сметану и потушить 2 мин.','Цветную капусту отварить и пюрировать, подать с фрикадельками, соусом и оливковым маслом.'] },
+
+    { id:'b30', t:'Томленая говядина в духовке с салатом из яйца и рукколы', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,35,57,11]},
+      i:[['говядина (мякоть)',160,'г','p'],['топленое масло',13,'г','f'],['болгарский перец',50,'г','v'],['розмарин',1,'веточка','v'],['чеснок',1,'зуб.','v'],['яйцо вареное',1,'шт','p'],['руккола',40,'г','v'],['помидор черри',50,'г','v'],['огурец',50,'г','v'],['оливковое масло',10,'г','f'],['сок лимона',1,'ч.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Запечатать говядину на 5 г масла, переложить в форму с 8 г масла, перцем, розмарином, чесноком и 1/3 ст. воды, томить под фольгой 4 часа при 150°C.','Собрать салат из рукколы, черри и огурца, заправить оливковым маслом и лимонным соком, добавить вареное яйцо.'] },
+
+    { id:'b31', t:'Овощной салат с говяжьим ростбифом', c:'Салаты', df:true, of:false, b:1400, ex:{1400:[705,35,59,11]},
+      i:[['говядина (мякоть)',160,'г','p'],['яйцо',1,'шт','p'],['авокадо',50,'г','f'],['листья салата',80,'г','v'],['огурец',70,'г','v'],['оливки',30,'г','f'],['оливковое масло',13,'г','f'],['яблочный уксус',1,'ст.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Натереть говядину специями, обжарить на раскаленной сухой сковороде со всех сторон, запечь при 160°C 30-35 мин, завернуть в фольгу и полностью остудить, нарезать тонко.','Сварить яйцо вкрутую или пашот.','Смешать авокадо, салат, огурец, оливки и ростбиф, заправить оливковым маслом и яблочным уксусом.'] },
+
+    { id:'b32', t:'Тушеная курица с болгарским перцем, специями и овощным салатом', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[695,35,58,12]},
+      i:[['курица (голень или бедро)',180,'г','p'],['лук репчатый',15,'г','v'],['болгарский перец',50,'г','v'],['топленое масло',15,'г','f'],['куркума и чеснок',0,'по вкусу','v'],['руккола',50,'г','v'],['стебли сельдерея',50,'г','v'],['огурец',50,'г','v'],['петрушка',15,'г','v'],['оливковое масло',15,'г','f'],['сок лимона',1,'ч.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Курицу нарезать кусочками, обжарить на топленом масле, добавить лук, болгарский перец, куркуму, чеснок и 70 мл воды, тушить на медленном огне до готовности.','Смешать рукколу, сельдерей, огурец и петрушку, заправить оливковым маслом и лимонным соком.'] },
+
+    { id:'b33', t:'Тушеные фрикадельки из индейки с пюре из цветной капусты', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,37,57,12]},
+      i:[['индейка (бедро)',180,'г','p'],['лук репчатый',15,'г','v'],['чеснок',0,'по вкусу','v'],['петрушка',20,'г','v'],['топленое масло',25,'г','f'],['оливковое масло',12,'г','f'],['цветная капуста',170,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Смешать фарш из индейки с луком, чесноком, 5 г петрушки и специями, отбить, сформировать шарики и обжарить на 15 г топленого масла до готовности. Полить оливковым маслом.','Отварить цветную капусту, пюрировать блендером с 10 г топленого масла, подавать с петрушкой.'] },
+
+    { id:'b34', t:'Омлет с говяжьим ростбифом и салатом из цветной капусты и авокадо', c:'Завтраки и омлеты', df:true, of:false, b:1400, ex:{1400:[700,33,60,11]},
+      i:[['говядина (ростбиф)',100,'г','p'],['яйца',2,'шт','p'],['топленое масло',10,'г','f'],['цветная капуста',50,'г','v'],['листья салата',80,'г','v'],['авокадо',50,'г','f'],['оливковое масло',15,'г','f'],['яблочный уксус',2,'ст.л.','v'],['кунжут',3,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Готовый ростбиф тонко нарезать, быстро прогреть на топленом масле 10-20 сек и снять.','В ту же сковороду вылить взбитые яйца, довести под крышкой.','Приварить соцветия цветной капусты 4 мин, смешать с листьями салата и авокадо, заправить оливковым маслом, уксусом и кунжутом.'] },
+
+    { id:'b35', t:'Запеченная скумбрия с тушеной квашеной капустой', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,38,55,11]},
+      i:[['скумбрия',180,'г','p'],['лук репчатый',15,'г','v'],['квашеная капуста',180,'г','v'],['топленое масло',23,'г','f'],['оливковое масло',15,'г','f'],['зелень',15,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Потушить квашеную капусту на топленом масле 10 мин и выложить в форму.','Сверху разложить кусочки скумбрии, специи и полукольца лука.','Накрыть фольгой, запекать при 180°C 30-35 мин. Полить оливковым маслом и посыпать зеленью.'] },
+
+    { id:'b36', t:'Тушеные фрикадельки из индейки в кокосовом молоке с куркумой и спагетти из кабачка', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,35,58,12]},
+      i:[['индейка (бедро)',180,'г','p'],['лук репчатый',15,'г','v'],['чеснок',0,'по вкусу','v'],['петрушка',20,'г','v'],['топленое масло',15,'г','f'],['куркума',0.3,'ч.л.','v'],['кокосовое молоко',50,'г','f'],['кабачок',170,'г','v'],['оливковое масло',13,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Сформировать фрикадельки из индейки с луком, 5 г петрушки и специями, обжарить на топленом масле.','Добавить куркуму и кокосовое молоко, тушить 10 мин.','Нарезать кабачок на спагетти, добавить к фрикаделькам и тушить под крышкой 4 мин. В конце добавить чеснок, зелень и оливковое масло.'] },
+
+    { id:'b37', t:'Теплый салат с говяжьим ростбифом и вареным яйцом', c:'Салаты', df:true, of:false, b:1400, ex:{1400:[710,38,57,11]},
+      i:[['говядина (ростбиф)',140,'г','p'],['болгарский перец',70,'г','v'],['кабачок',70,'г','v'],['огурец',50,'г','v'],['яблочный уксус',1,'ст.л.','v'],['топленое масло',10,'г','f'],['оливковое масло',10,'г','f'],['сок лимона',1,'ч.л.','v'],['кунжут',3,'г','f'],['яйцо вареное',1,'шт','p'],['соль и специи',0,'по вкусу','v']],
+      s:['Готовый ростбиф тонко нарезать, быстро обжарить на топленом масле 10-20 сек и убрать со сковороды.','Перец, кабачок и огурец посолить, сбрызнуть яблочным уксусом, настоять 10 мин и обжарить в сковороде из-под мяса.','Собрать салат, заправить оливковым маслом, соком лимона, кунжутом, подать с вареным яйцом.'] },
+
+    { id:'b38', t:'Террин из куриной печени с грибами, оливками и овощным салатом с авокадо', c:'Паштеты и закуски', df:true, of:true, b:1400, ex:{1400:[700,34,58,14]},
+      i:[['куриная печень',160,'г','p'],['лук',15,'г','v'],['шампиньоны',50,'г','v'],['оливки зеленые',50,'г','f'],['топленое масло',13,'г','f'],['шпинат',50,'г','v'],['авокадо',50,'г','f'],['огурец',50,'г','v'],['петрушка',15,'г','v'],['оливковое масло',15,'г','f'],['сок лимона',1,'ч.л.','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Печень пропустить через мясорубку. Обжарить лук и грибы на топленом масле. Оливки нарезать кольцами.','Все смешать со специями, выложить в прямоугольную форму, накрыть фольгой, запекать при 170°C 1 час, затем без фольги 10 мин. Охладить.','Подавать с салатом из шпината, авокадо, огурца и петрушки с маслом и лимоном.'] },
+
+    { id:'b39', t:'Риет из скумбрии с булочкой из псиллиума и салатом «Щетка»', c:'Десерты и выпечка', df:true, of:false, b:1400, ex:{1400:[700,33,54,18]},
+      i:[['скумбрия (филе)',90,'г','p'],['яйцо для риета',1,'шт','p'],['топленое масло',15,'г','f'],['яйцо для хлеба',1,'шт','p'],['псиллиум шелуха',10,'г','v'],['белокочанная капуста',70,'г','v'],['огурец',50,'г','v'],['стебли сельдерея',50,'г','v'],['руккола',40,'г','v'],['яблочный уксус',1,'ст.л.','v'],['оливковое масло',20,'г','f'],['соль и специи',0,'по вкусу','v']],
+      s:['Запечь скумбрию при 180°C, сварить 1 яйцо вкрутую, размять рыбу с тертым яйцом, топленым маслом и специями.','Смешать второе яйцо с псиллиумом и солью, сформировать булочку, выпекать при 180°C около 40 мин.','Нашинковать капусту, нарезать сельдерей и огурец на спагетти, добавить рукколу, заправить оливковым маслом и яблочным уксусом.'] },
+
+    { id:'b40', t:'«Паэлья» из цветной капусты с курицей и мидиями', c:'Горячие блюда', df:true, of:false, b:1400, ex:{1400:[700,38,57,15]},
+      i:[['курица (голень или бедро)',100,'г','p'],['мидии очищенные',90,'г','p'],['цветная капуста',180,'г','v'],['лук репчатый',15,'г','v'],['топленое масло',20,'г','f'],['оливковое масло',20,'г','f'],['зелень',20,'г','v'],['чеснок, соль и специи',0,'по вкусу','v']],
+      s:['Курицу нарезать и обжарить на топленом масле до полуготовности, добавить мидии и жарить 2-3 мин.','Цветную капусту измельчить в «рис», потушить с луком и 70 мл воды под крышкой.','Соединить с курицей и мидиями, полить оливковым маслом, добавить зелень и чеснок.'] },
+
+    { id:'b41', t:'Тайский суп «Том-кха» с фрикадельками из индейки и капустой', c:'Супы', df:true, of:false, b:1400, ex:{1400:[700,39,55,15]},
+      i:[['индейка (бедро)',180,'г','p'],['лук',15,'г','v'],['петрушка',5,'г','v'],['топленое масло',15,'г','f'],['кокосовое молоко',100,'г','f'],['капуста белокочанная',180,'г','v'],['цедра лайма или лемонграсс',1,'ч.л.','v'],['имбирь',5,'г','v'],['перец чили',0,'по вкусу','v'],['паприка',0.5,'ч.л.','v'],['сок лайма',1,'ч.л.','v'],['кинза',10,'г','v'],['соль и специи',0,'по вкусу','v']],
+      s:['Сделать фрикадельки из фарша индейки, лука, чеснока и петрушки. Капусту измельчить до состояния «риса».','В кипящую воду добавить фрикадельки, топленое масло, имбирь и соль, варить 7 мин.','Добавить капусту и варить до готовности. Влить кокосовое молоко, сок и цедру лайма, чили и паприку, снять с огня, посыпать кинзой.'] },
+
+    // === ГРУППА 3: БЕЗ МОЛОЧКИ, НЕДЕЛИ 1-4 (ПЕРЕСЧИТАНЫ ВРУЧНУЮ НА 1400 ККАЛ) ===
+    { id:'b42', t:'Свиная корейка жареная со стручковой фасолью', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,32,59,10]},
+      i:[['свиная корейка',200,'г','p'],['стручковая фасоль',130,'г','v'],['масло топленое (ГХИ)',10,'г','f']],
+      s:['Обжарить корейку на масле с двух сторон 10 мин.','Добавить фасоль, тушить под крышкой 7 мин, посолить и поперчить.'] },
+
+    { id:'b43', t:'Тушеные в кокосовых сливках креветки с зеленым салатом', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,42,55,10]},
+      i:[['королевские креветки',180,'г','p'],['масло ГХИ',15,'г','f'],['кокосовые сливки',60,'мл','f'],['руккола',30,'г','v'],['шпинат',25,'г','v'],['помидор',80,'г','v'],['оливковое масло',15,'мл','f'],['грецкие орехи',15,'г','f']],
+      s:['Обжарить креветки на ГХИ 2-3 мин, влить кокосовые сливки и тушить под крышкой 3 мин.','Смешать помидор, шпинат и рукколу, заправить оливковым маслом, подавать с грецкими орехами.'] },
+
+    { id:'b44', t:'Тушеная капуста с индейкой и грибами', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,42,55,11]},
+      i:[['филе бедра индейки',200,'г','p'],['шампиньоны',50,'г','v'],['капуста белокочанная',150,'г','v'],['масло топленое',25,'г','f'],['грецкие орехи',15,'г','f']],
+      s:['Индейку нарезать кубиками, обжарить с грибами на масле 10 мин.','Добавить капусту и тушить еще 10 мин со специями. Подавать с грецкими орехами.'] },
+
+    { id:'b45', t:'Запеченный палтус с цветной капустой', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,39,57,9]},
+      i:[['палтус филе',240,'г','p'],['цветная капуста',170,'г','v'],['топленое масло',25,'г','f']],
+      s:['Цветную капусту отварить 3 мин.','Выложить рыбу и капусту в форму, сверху положить кусочки масла и специи, запекать при 180°C 30 мин.'] },
+
+    { id:'b46', t:'Брокколи с жареным беконом и куриным филе', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,49,49,11]},
+      i:[['бекон свиной сырой',130,'г','p'],['куриное филе',140,'г','p'],['брокколи',150,'г','v']],
+      s:['Обжарить нарезанный бекон и куриное филе 5 мин.','Добавить соцветия брокколи, тушить под крышкой 7 мин со специями.'] },
+
+    { id:'b47', t:'Котлета с салатом из свежей капусты, перца и зелени', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,26,62,10]},
+      i:[['фарш свинина/говядина',200,'г','p'],['масло топленое',5,'г','f'],['капуста белокочанная',70,'г','v'],['болгарский перец',75,'г','v'],['зеленый лук',15,'г','v'],['оливковое масло',5,'мл','f']],
+      s:['Сформировать котлету из фарша со специями, жарить на топленом масле 10 мин с двух сторон.','Нашинковать овощи и заправить оливковым маслом.'] },
+
+    { id:'b48', t:'Баклажаны жареные с куриным фаршем', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,42,55,9]},
+      i:[['фарш куриный',240,'г','p'],['баклажаны',150,'г','v'],['топленое масло',25,'г','f']],
+      s:['Обжарить фарш на масле 5 мин.','Добавить кубики баклажанов, тушить под крышкой 10 мин со специями.'] },
+
+    { id:'b49', t:'Омлет с беконом и брюссельской капустой', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,35,59,11]},
+      i:[['яйца куриные СО',3,'шт','p'],['бекон сырой',80,'г','p'],['брюссельская капуста',80,'г','v'],['авокадо',60,'г','f']],
+      s:['Обжарить бекон до вытапливания жира, добавить капусту, жарить 3 мин и тушить 7 мин.','Залить взбитыми яйцами, жарить под крышкой до готовности, подавать с авокадо.'] },
+
+    { id:'b50', t:'Свиная отбивная с луком и цуккини', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[685,38,55,10]},
+      i:[['свиная вырезка',200,'г','p'],['цуккини',150,'г','v'],['масло топленое',20,'г','f'],['лук репчатый',15,'г','v'],['миндаль',15,'г','f']],
+      s:['Свинину слегка отбить, обжарить с луком на половине масла по 3-4 мин с каждой стороны.','В оставшемся масле обжарить кубики цуккини 5 мин. Подавать с миндалем.'] },
+
+    { id:'b51', t:'Стейк из говядины с салатом из свежих листьев и овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,38,57,8]},
+      i:[['стейк говяжий',180,'г','p'],['масло топленое',10,'г','f'],['руккола',30,'г','v'],['шпинат',30,'г','v'],['помидор',80,'г','v'],['авокадо',50,'г','f'],['оливковое масло',10,'мл','f']],
+      s:['Жарить стейк на сильном огне по 3 мин с каждой стороны, дать отдохнуть под крышкой 3 мин.','Овощи, листья и авокадо нарезать и заправить оливковым маслом.'] },
+
+    { id:'b52', t:'Брюссельская капуста в глазированном горчицей беконе', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,28,60,13]},
+      i:[['брюссельская капуста',150,'г','v'],['бекон сырой',120,'г','p'],['яйцо вареное',1,'шт','p'],['оливковое масло',12,'мл','f'],['дижонская горчица',15,'г','v']],
+      s:['Завернуть соцветия капусты в полоски бекона, выложить на пергамент, смазать смесью горчицы и оливкового масла.','Запекать при 200°C 25-30 мин, полить вытопившимся жиром, подавать с вареным яйцом.'] },
+
+    { id:'b53', t:'Куриные бедра запеченные с кабачками и чесноком', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,45,54,9]},
+      i:[['бедро куриное',270,'г','p'],['топленое масло',15,'г','f'],['кабачок',200,'г','v'],['чеснок',2,'зуб.','v']],
+      s:['Обжарить бедра на масле 5-7 мин.','Выложить в форму с дольками кабачка, запекать при 180°C 25-30 мин, за 10 мин до конца добавить чеснок и специи.'] },
+
+    { id:'b54', t:'Свиные ребра тушеные с капустой', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,28,61,11]},
+      i:[['ребра свиные',260,'г','p'],['капуста белокочанная',200,'г','v'],['масло топленое',5,'г','f']],
+      s:['Обжарить ребрышки на масле 10 мин.','Добавить нашинкованную капусту и специи, тушить под крышкой 20 мин.'] },
+
+    { id:'b55', t:'Стейк из семги с салатом из свежих листьев и овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,42,55,9]},
+      i:[['стейк из семги',190,'г','p'],['масло топленое',10,'г','f'],['зеленый листовой салат',100,'г','v'],['помидор',80,'г','v'],['огурец',90,'г','v'],['оливковое масло',15,'мл','f']],
+      s:['Жарить семгу на топленом масле 10 мин со специями.','Соединить листья и овощи, заправить оливковым маслом.'] },
+
+    { id:'b56', t:'Яичница с ветчиной и стручковой фасолью', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,32,62,8]},
+      i:[['яйца',3,'шт','p'],['ветчина свиная',100,'г','p'],['стручковая фасоль',50,'г','v'],['масло топленое (ГХИ)',15,'г','f'],['грецкие орехи',15,'г','f']],
+      s:['Обжарить фасоль на масле 5-7 мин, добавить кубики ветчины, тушить под крышкой 3-5 мин.','Вбить яйца и жарить до готовности белка. Подавать с орехами.'] },
+
+    { id:'b57', t:'Тушеная куриная печень с овощным салатом и маслинами', c:'Горячие блюда', df:true, of:true, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,39,52,13]},
+      i:[['куриная печень',220,'г','p'],['масло ГХИ',15,'г','f'],['огурец',80,'г','v'],['листья салата',100,'г','v'],['помидор',50,'г','v'],['авокадо',40,'г','f'],['маслины б/к',40,'г','f'],['оливковое масло',10,'мл','f']],
+      s:['Обжарить куриную печень на ГХИ 2-3 мин, посолить и тушить под крышкой 7 мин.','Смешать овощи, салат, авокадо и маслины, заправить оливковым маслом.'] },
+
+    { id:'b58', t:'Куриные оладьи с кабачком', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,43,56,8]},
+      i:[['куриный фарш',200,'г','p'],['кабачок',200,'г','v'],['яйцо',1,'шт','p'],['масло топленое',25,'г','f']],
+      s:['Кабачок натереть и отжать, смешать с куриным фаршем, яйцом и специями.','Жарить оладьи на топленом масле под крышкой с двух сторон.'] },
+
+    { id:'b59', t:'Сайра запеченная с брокколи', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,35,57,11]},
+      i:[['сайра филе',170,'г','p'],['топленое масло',20,'г','f'],['брокколи',170,'г','v']],
+      s:['Отварить брокколи 3 мин.','Выложить рыбу и брокколи в смазанную форму, добавить кусочки масла и специи, запекать при 180°C 30 мин.'] },
+
+    { id:'b60', t:'Яичница с беконом и болгарским перцем', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,40,58,9]},
+      i:[['бекон свиной сырой',100,'г','p'],['яйца',4,'шт','p'],['болгарский перец',120,'г','v']],
+      s:['Обжарить нарезанный бекон 5 мин.','Добавить кубики перца, вбить яйца и жарить под крышкой до готовности.'] },
+
+    { id:'b61', t:'Салат со слабосоленой семгой и авокадо', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[685,39,62,10]},
+      i:[['шпинат',30,'г','v'],['руккола',30,'г','v'],['помидор',100,'г','v'],['авокадо',80,'г','f'],['семга слабосоленая',160,'г','p'],['оливковое масло',15,'г','f']],
+      s:['Вымыть и обсушить зелень и овощи, нарезать помидор, авокадо и семгу.','Соединить все в салатнике и заправить оливковым маслом.'] },
+
+    { id:'b62', t:'Говяжья печень жареная с луком и салат из квашеной капусты', c:'Горячие блюда', df:true, of:true, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,40,55,12]},
+      i:[['печень говяжья',200,'г','p'],['лук репчатый',20,'г','v'],['топленое масло',20,'г','f'],['квашеная капуста',250,'г','v'],['зеленый лук',15,'г','v'],['оливковое масло',20,'мл','f'],['грецкие орехи',10,'г','f']],
+      s:['Снять пленки с говяжьей печени, обжарить с луком на топленом масле 5-7 мин со специями.','Квашеную капусту смешать с зеленым луком и заправить оливковым маслом. Подавать с грецкими орехами.'] },
+
+    { id:'b63', t:'Курица тушеная в соусе карри с цуккини', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,35,59,8]},
+      i:[['куриное бедро',190,'г','p'],['цуккини',150,'г','v'],['масло ГХИ',15,'г','f'],['кокосовые сливки',60,'мл','f'],['карри, куркума, имбирь, чили',0,'по вкусу','v']],
+      s:['Нарезать курицу кубиками, обжарить на ГХИ 5-7 мин.','Добавить цуккини, жарить 3 мин.','Влить кокосовые сливки, добавить специи, тушить под крышкой 5 мин.'] },
+
+    { id:'b64', t:'Яичные маффины с бужениной и шпинатом', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[710,46,55,9]},
+      i:[['яйца',3,'шт','p'],['буженина',100,'г','p'],['помидор',100,'г','v'],['шпинат',80,'г','v'],['топленое масло',15,'г','f']],
+      s:['Шпинат пассеровать на масле 5 мин, мелко нарезать буженину и помидор.','Выложить в силиконовые формочки, залить взбитыми яйцами, запекать при 200°C 15-18 мин.'] },
+
+    { id:'b65', t:'Фрикадельки в томатном соусе с баклажанами', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,28,59,12]},
+      i:[['фарш свинина/говядина',180,'г','p'],['помидор',100,'г','v'],['баклажан',180,'г','v'],['чеснок',1,'зуб.','v'],['оливковое масло',7,'мл','f']],
+      s:['Натереть помидор без кожи, баклажаны нарезать кубиками.','Сформировать фрикадельки, обжарить на масле 5 мин, добавить баклажаны (3 мин), затем томат с чесноком и тушить под крышкой 5 мин.'] },
+
+    { id:'b66', t:'Салат из шпината и рукколы с копченой скумбрией', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,38,57,11]},
+      i:[['скумбрия х/к',170,'г','p'],['руккола',30,'г','v'],['шпинат',30,'г','v'],['авокадо',90,'г','f'],['помидор',100,'г','v'],['оливковое масло',15,'мл','f']],
+      s:['Скумбрию очистить от костей и нарезать.','Соединить с зеленью, авокадо и помидором, заправить оливковым маслом.'] },
+
+    { id:'b67', t:'Куриные котлеты жареные с кабачком', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,34,58,8]},
+      i:[['фарш куриный',230,'г','p'],['топленое масло',10,'г','f'],['кабачок',220,'г','v'],['чеснок',1,'зуб.','v']],
+      s:['Сформировать котлеты, жарить на масле по 5 мин с каждой стороны.','Добавить дольки кабачка, жарить под крышкой 5-7 мин, в конце добавить чеснок и специи.'] },
+
+    { id:'b68', t:'Омлет с шампиньонами и шпинатом на кокосовых сливках', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,35,58,8]},
+      i:[['яйца',4,'шт','p'],['шампиньоны',90,'г','v'],['шпинат',40,'г','v'],['масло топленое',15,'г','f'],['кокосовые сливки',60,'мл','f'],['миндаль',10,'г','f']],
+      s:['Нарезанные грибы и шпинат обжарить на масле 3 мин.','Взбить яйца с кокосовыми сливками и специями, залить овощи и жарить под крышкой. Подавать с миндалем.'] },
+
+    { id:'b69', t:'Свиная шея тушеная с капустой', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,36,59,12]},
+      i:[['свиная шея',210,'г','p'],['капуста белокочанная',210,'г','v'],['масло топленое',5,'г','f']],
+      s:['Нарезать шею кусочками, обжарить на масле 10 мин.','Добавить капусту, тушить под крышкой 15-20 мин, периодически помешивая.'] },
+
+    { id:'b70', t:'Стручковая фасоль с грибами в яичной заливке', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,37,55,11]},
+      i:[['яйца С1',4,'шт','p'],['шампиньоны',100,'г','v'],['стручковая фасоль',100,'г','v'],['масло топленое',20,'г','f'],['помидор',60,'г','v'],['зеленый лук',10,'г','v'],['миндаль',15,'г','f']],
+      s:['Обжарить фасоль на масле 5-7 мин, добавить грибы и жарить 5 мин.','Залить взбитыми яйцами, добавить помидор и зеленый лук, готовить под крышкой. Подавать с миндалем.'] },
+
+    { id:'b71', t:'Котлеты из индейки с тушеными кабачками', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,32,60,9]},
+      i:[['фарш из индейки',220,'г','p'],['масло ГХИ',13,'г','f'],['чеснок',2,'зуб.','v'],['кабачок',200,'г','v']],
+      s:['Смешать фарш с чесноком и специями, пожарить котлеты на 5 г масла по 5 мин с каждой стороны.','Нарезать кабачок кубиками, обжарить на 8 г масла 5 мин и потушить под крышкой 2-3 мин.'] },
+
+    { id:'b72', t:'Бедро куриное запеченное и салат из свежих овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,39,57,10]},
+      i:[['бедро куриное',220,'г','p'],['топленое масло',10,'г','f'],['листовой салат',50,'г','v'],['огурец',130,'г','v'],['помидоры черри',100,'г','v'],['оливковое масло',10,'г','f']],
+      s:['Запечь бедро с топленым маслом и специями при 180°C 40 мин.','Порвать салат, нарезать огурец и черри, заправить оливковым маслом.'] },
+
+    { id:'b73', t:'Паштет из куриной печени с салатом из квашеной капусты', c:'Паштеты и закуски', df:true, of:true, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,38,56,10]},
+      i:[['печень куриная',200,'г','p'],['стебель сельдерея',80,'г','v'],['топленое масло',20,'г','f'],['чеснок',1,'зуб.','v'],['квашеная капуста',140,'г','v'],['зеленый лук',10,'г','v'],['оливковое масло',15,'мл','f']],
+      s:['Сельдерей очистить от волокон и отварить.','Печень обжарить на топленом масле 5 мин, добавить чеснок и тушить 5 мин, затем пробить блендером с сельдереем.','Квашеную капусту смешать с зеленым луком и оливковым маслом.'] },
+
+    { id:'b74', t:'Жареная горбуша с салатом из свежих овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,44,53,11]},
+      i:[['горбуша филе',200,'г','p'],['масло топленое',15,'г','f'],['салат листовой',50,'г','v'],['помидор',90,'г','v'],['авокадо',75,'г','f'],['оливковое масло',15,'мл','f']],
+      s:['Пожарить горбушу на топленом масле 5-7 мин.','Соединить листья салата, помидор и авокадо, заправить оливковым маслом.'] },
+
+    { id:'b75', t:'Крем-суп из цветной капусты с курицей', c:'Супы', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,37,57,9]},
+      i:[['бедро куриное без кости',200,'г','p'],['цветная капуста',120,'г','v'],['цукини',80,'г','v'],['топленое масло',25,'г','f'],['вода',500,'мл','v']],
+      s:['Сварить куриное бедро 40-50 мин.','В бульоне отварить цветную капусту и цукини, вернуть нарезанное мясо, добавить топленое масло и пробить блендером.'] },
+
+    { id:'b76', t:'Яйца всмятку и салат из лосося с авокадо и огурцом', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,40,56,9]},
+      i:[['яйца С1',3,'шт','p'],['семга слабосоленая',100,'г','p'],['авокадо',70,'г','f'],['огурец',80,'г','v'],['грецкие орехи',10,'г','f']],
+      s:['Опустить яйца в кипящую воду на 5 мин, затем в ледяную воду на 3 мин.','Нарезать кубиками семгу, огурец и авокадо, перемешать. Подавать с орехами.'] },
+
+    { id:'b77', t:'Стручковая фасоль по-флотски', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,40,54,10]},
+      i:[['говяжий фарш',190,'г','p'],['стручковая фасоль',200,'г','v'],['масло ГХИ',15,'г','f']],
+      s:['Обжарить фарш на ГХИ 5 мин.','Добавить стручковую фасоль и жарить еще 10 мин со специями.'] },
+
+    { id:'b78', t:'Шашлычок из индейки в беконе и салат из свежих овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,41,53,10]},
+      i:[['филе бедра индейки',200,'г','p'],['бекон сырой',50,'г','p'],['листовой салат',50,'г','v'],['помидор',60,'г','v'],['огурец',100,'г','v'],['авокадо',50,'г','f'],['оливковое масло',10,'мл','f']],
+      s:['Кусочки индейки завернуть в бекон, нанизать на шпажки и обжарить со всех сторон 10 мин.','Собрать салат из овощей, листьев и авокадо с оливковым маслом.'] },
+
+    { id:'b79', t:'Котлета с кус-кусом из цветной капусты', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,28,62,11]},
+      i:[['фарш свинина/говядина',200,'г','p'],['топленое масло',5,'г','f'],['цветная капуста',200,'г','v'],['чеснок',1,'зуб.','v'],['куркума',0.5,'ч.л.','v'],['кардамон',0.5,'ч.л.','v'],['оливковое масло',5,'мл','f']],
+      s:['Пожарить котлету на топленом масле по 5 мин с каждой стороны.','Капусту порубить блендером в крошку, обжарить чеснок на оливковом масле с куркумой и кардамоном, добавить капусту и готовить под крышкой 7 мин.'] },
+
+    { id:'b80', t:'Крем-суп из горбуши с брокколи', c:'Супы', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,38,56,12]},
+      i:[['горбуша филе',150,'г','p'],['кокосовые сливки',80,'мл','f'],['брокколи',120,'г','v'],['цукини',90,'г','v'],['масло топленое',30,'г','f']],
+      s:['Обжарить горбушу на 10 г масла 7-10 мин.','В кастрюле на оставшемся масле обжарить брокколи и цукини, залить водой вровень и сварить.','Добавить рыбу, пробить блендером, влить кокосовые сливки и довести до кипения.'] },
+
+    { id:'b81', t:'Тушеная баранина с овощами', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,45,53,9]},
+      i:[['баранина',170,'г','p'],['топленое масло',15,'г','f'],['баклажан',90,'г','v'],['цукини',100,'г','v'],['чеснок',1,'зуб.','v'],['зира',0.5,'ч.л.','v'],['зелень',10,'г','v']],
+      s:['Нарезанную баранину обжарить на масле 10 мин.','Добавить кубики баклажана и цукини, чеснок и зиру, тушить под крышкой 10 мин.','Добавить зелень и тушить еще 5 мин.'] },
+
+    { id:'b82', t:'Салат с тунцом, яйцом и авокадо', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,45,54,10]},
+      i:[['яйца С1',3,'шт','p'],['тунец консервированный',100,'г','p'],['авокадо',70,'г','f'],['листовой салат',50,'г','v'],['огурец',60,'г','v'],['маслины б/к',40,'г','f'],['оливковое масло',15,'мл','f']],
+      s:['Отварить и нарезать яйца, слить жидкость с тунца.','Смешать с листьями салата, огурцом, авокадо и маслинами, заправить оливковым маслом.'] },
+
+    { id:'b83', t:'Тушеная капуста с беконом', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,33,49,12]},
+      i:[['бекон сырой',190,'г','p'],['капуста белокочанная',230,'г','v']],
+      s:['Обжарить нарезанный бекон на сухой сковороде до вытапливания жира.','Добавить нашинкованную капусту и специи, тушить под крышкой 10 мин, помешивая.'] },
+
+    { id:'b84', t:'Яйца по-шотландски со стручковой фасолью и грибами', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[685,39,54,7]},
+      i:[['яйцо СО',1,'шт','p'],['бекон для жарки',50,'г','p'],['говяжий фарш',110,'г','p'],['стручковая фасоль',110,'г','v'],['масло топленое (ГХИ)',10,'г','f'],['шампиньоны',50,'г','v']],
+      s:['Яйцо отварить, обернуть фаршем со специями и полосками бекона, запекать при 200°C 40 мин.','На масле обжарить шампиньоны 3 мин, добавить фасоль и тушить под крышкой 7 мин.'] },
+
+    { id:'b85', t:'Блинчики из говяжьей печени с салатом из свежей капусты', c:'Горячие блюда', df:true, of:true, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,44,51,13]},
+      i:[['печень говяжья',160,'г','p'],['яйцо С1',1,'шт','p'],['масло ГХИ',15,'г','f'],['капуста свежая',100,'г','v'],['болгарский перец',30,'г','v'],['зеленый лук',10,'г','v'],['оливковое масло',15,'мл','f'],['грецкие орехи',10,'г','f']],
+      s:['Говяжью печень и яйцо пробить блендером со специями, жарить блинчики на ГХИ по 2-3 мин с каждой стороны.','Нашинковать капусту, перец и зеленый лук, заправить оливковым маслом. Подавать с орехами.'] },
+
+    { id:'b86', t:'Салат с горбушей и авокадо', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,44,55,9]},
+      i:[['яйца СО',2,'шт','p'],['горбуша слабосоленая',120,'г','p'],['авокадо',70,'г','f'],['огурец',100,'г','v'],['оливковое масло',15,'мл','f']],
+      s:['Отварить и нарезать яйца, нарезать кубиками горбушу, огурец и авокадо.','Выложить в салатник, заправить оливковым маслом и специями.'] },
+
+    { id:'b87', t:'Оладьи из индейки с пюре из цветной капусты', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,47,52,11]},
+      i:[['бедро индейки филе',220,'г','p'],['яйцо СО',1,'шт','p'],['топленое масло',25,'г','f'],['цветная капуста',200,'г','v']],
+      s:['Индейку пробить блендером с яйцом и специями, жарить оладьи на 10 г масла по 4 мин с каждой стороны.','Отварить цветную капусту, пробить блендером с 15 г топленого масла.'] },
+
+    { id:'b88', t:'Куриные сердечки жареные с беконом и цукини', c:'Горячие блюда', df:true, of:true, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,44,55,9]},
+      i:[['бекон свиной сырой',70,'г','p'],['куриные сердечки',200,'г','p'],['цукини',220,'г','v'],['топленое масло',15,'г','f']],
+      s:['Обжарить бекон 5 мин и снять шкварки.','Жарить сердечки 15 мин, добавить кубики цукини и топленое масло, тушить под крышкой 7 мин. Посыпать шкварками.'] },
+
+    { id:'b89', t:'Запеченная свиная шея с салатом из свежих овощей', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[685,31,57,10]},
+      i:[['свиная шея',190,'г','p'],['огурец',100,'г','v'],['болгарский перец',90,'г','v'],['зеленый листовой салат',40,'г','v'],['оливковое масло',5,'мл','f']],
+      s:['Запечь свиную шею одним стейком при 200°C 40 мин, полить вытопившимся соком.','Нарезать овощи и салат, заправить оливковым маслом.'] },
+
+    { id:'b90', t:'Яичница с беконом, огурцом, авокадо и маслинами', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,36,57,9]},
+      i:[['яйца СО',3,'шт','p'],['бекон для жарки',60,'г','p'],['авокадо',60,'г','f'],['огурец',80,'г','v'],['маслины б/к',40,'г','f']],
+      s:['Обжарить бекон на сухой сковороде до вытапливания жира.','Вбить яйца, жарить под крышкой. Подавать с огурцом, авокадо и маслинами.'] },
+
+    { id:'b91', t:'Запеченный морской окунь с жареными баклажанами', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,49,53,11]},
+      i:[['морской окунь филе',250,'г','p'],['оливковое масло',15,'мл','f'],['баклажаны',180,'г','v'],['топленое масло',20,'г','f'],['грецкие орехи',15,'г','f']],
+      s:['Сбрызнуть окунь оливковым маслом, посолить и запекать при 180°C 25 мин.','Баклажаны жарить на топленом масле под крышкой 8-10 мин. Подавать с орехами.'] },
+
+    { id:'b92', t:'Салат с яйцом, рукколой, креветками и авокадо', c:'Салаты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,43,54,10]},
+      i:[['креветки очищенные',150,'г','p'],['масло кокосовое',10,'г','f'],['авокадо',100,'г','f'],['помидор',80,'г','v'],['руккола',30,'г','v'],['яйцо СО',1,'шт','p'],['оливковое масло',15,'мл','f']],
+      s:['Обжарить креветки на кокосовом масле 3-4 мин, отварить яйцо.','Соединить овощи, рукколу, креветки и яйцо, заправить оливковым маслом.'] },
+
+    { id:'b93', t:'Говяжья грудинка с тушеной капустой', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[690,33,59,8]},
+      i:[['грудинка говяжья',210,'г','p'],['масло топленое',5,'г','f'],['капуста свежая',160,'г','v']],
+      s:['Нарезанную кубиками грудинку обжарить на масле на сильном огне 3 мин.','Убавить огонь, добавить капусту и специи, тушить под крышкой 10-12 мин.'] },
+
+    { id:'b94', t:'Шакшука с болгарским перцем и авокадо', c:'Завтраки и омлеты', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,32,59,11]},
+      i:[['яйца С1',4,'шт','p'],['болгарский перец',50,'г','v'],['помидор',80,'г','v'],['топленое масло',15,'г','f'],['зелень',20,'г','v'],['авокадо',80,'г','f']],
+      s:['Обжарить нарезанные перец, помидор и зелень на топленом масле 2 мин.','Сделать углубления, вбить яйца, жарить под крышкой. Подавать с авокадо.'] },
+
+    { id:'b95', t:'Куриные маффины с кабачком', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[695,38,58,7]},
+      i:[['фарш куриный',250,'г','p'],['яйцо СО',1,'шт','p'],['кабачок',90,'г','v'],['чеснок',1,'зуб.','v'],['укроп',20,'г','v'],['масло топленое',5,'г','f']],
+      s:['В фарш добавить натертый и отжатый кабачок, чеснок, укроп, яйцо и специи.','Выложить в смазанные силиконовые формочки, выпекать при 180°C 25-30 мин.'] },
+
+    { id:'b96', t:'Эскалоп из свинины с салатом из квашеной капусты', c:'Горячие блюда', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[700,39,58,9]},
+      i:[['эскалоп свиной',220,'г','p'],['масло топленое',10,'г','f'],['капуста квашеная',170,'г','v'],['зеленый лук',20,'г','v'],['оливковое масло',15,'мл','f']],
+      s:['Обжарить эскалоп на топленом масле по 7-10 мин с каждой стороны, полить маслом со сковороды.','Смешать квашеную капусту с зеленым луком и оливковым маслом.'] },
+
+    { id:'b97', t:'Риет из скумбрии со свежим огурцом', c:'Паштеты и закуски', df:true, of:false, b:1400, src:'Без молочки, нед. 1-4', ex:{1400:[705,46,54,10]},
+      i:[['скумбрия х/к',150,'г','p'],['яйца СО',2,'шт','p'],['оливки б/к',30,'г','f'],['оливковое масло',10,'мл','f'],['огурец свежий',250,'г','v']],
+      s:['Отделить рыбу от костей, сварить яйца вкрутую.','Пробить блендером рыбу, яйца, оливки, оливковое масло и перец. Подавать со свежим огурцом.'] }
+  ];
+
+  // Состояние приложения
+  let state = {
+    plan: 1400,
+    search: '',
+    category: 'Все',
+    filters: { dairyFree: false, offal: false, fav: false, custom: false },
+    favorites: [],
+    customRecipes: [],
+    editedBuiltIn: {},
+    theme: 'light',
+    openId: null,
+    portion: 1,
+    checkedIngs: {},
+    savedScroll: 0
+  };
+
+  // Защита от XSS
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Умный русский стемминг для поиска
+  const RU_ENDINGS = /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ою|ею|ой|ей|ий|ый|ая|яя|ое|ее|ые|ие|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|ия|ья|ие|ье|ию|ью|а|я|о|е|у|ю|ы|и|ь)$/;
+  function normalizeRu(str) {
+    return String(str || '').toLowerCase().replace(/ё/g, 'е');
+  }
+  function stemWord(word) {
+    const clean = normalizeRu(word).replace(/[^а-яa-z0-9-]/g, '');
+    if (clean.length <= 3) return clean;
+    const stemmed = clean.replace(RU_ENDINGS, '');
+    return stemmed.length >= 4 ? stemmed : clean.slice(0, 4);
+  }
+  function parseQueryTokens(q) {
+    return normalizeRu(q)
+      .split(/[\s,;]+/)
+      .map(w => w.replace(/[^а-яa-z0-9-]/g, '').trim())
+      .filter(Boolean)
+      .map(raw => ({ raw, stem: stemWord(raw) }));
+  }
+
+  // Загрузка и сохранение состояния (с миграцией из v1)
+  function loadState() {
+    try {
+      const rawV2 = localStorage.getItem(STORAGE_KEY);
+      const raw = rawV2 || localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.favorites)) state.favorites = parsed.favorites;
+        if (Array.isArray(parsed.customRecipes)) {
+          const catMap = { 'Горячее': 'Горячие блюда', 'Закуски и паштеты': 'Паштеты и закуски', 'Десерты': 'Десерты и выпечка' };
+          state.customRecipes = parsed.customRecipes.map(r => Object.assign({}, r, { c: catMap[r.c] || r.c }));
+        }
+        if (rawV2 && parsed.editedBuiltIn && typeof parsed.editedBuiltIn === 'object') {
+          state.editedBuiltIn = parsed.editedBuiltIn;
+        }
+        if (parsed.theme === 'dark' || parsed.theme === 'light') state.theme = parsed.theme;
+        if (!rawV2) saveState();
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.theme = 'dark';
+      }
+    } catch (e) {
+      // Игнорируем поврежденный localStorage
+    }
+    applyTheme();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        favorites: state.favorites,
+        customRecipes: state.customRecipes,
+        editedBuiltIn: state.editedBuiltIn,
+        theme: state.theme
+      }));
+    } catch (e) {
+      showToast('Не удалось сохранить в память браузера');
+    }
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const btn = document.getElementById('btnTheme');
+    if (btn) btn.textContent = state.theme === 'dark' ? 'Светлая' : 'Темная';
+  }
+
+  // Объединенный список всех рецептов
+  function getAllRecipes() {
+    const built = BUILT_IN_RECIPES.map(r => {
+      if (state.editedBuiltIn[r.id]) {
+        return Object.assign({}, state.editedBuiltIn[r.id], { isBuiltIn: true, isEdited: true });
+      }
+      return Object.assign({}, r, { isBuiltIn: true, isEdited: false });
+    });
+    const custom = state.customRecipes.map(r => Object.assign({}, r, { isBuiltIn: false, isCustom: true }));
+    return built.concat(custom);
+  }
+
+  // Кето-пересчет КБЖУ и ингредиентов
+  function roundTo5(val) {
+    return Math.max(5, Math.round(val / 5) * 5);
+  }
+  function roundTo1(val) {
+    return Math.max(1, Math.round(val));
+  }
+
+  function calcRecipeForPlan(recipe, targetPlan, portionMult) {
+    const mult = portionMult || 1;
+    const isExactPdf = Boolean(recipe.ex && recipe.ex[targetPlan] && !recipe.src);
+    const isExactStored = Boolean(recipe.ex && recipe.ex[targetPlan]);
+    const base = recipe.b || 1400;
+    const baseKbju = (recipe.ex && recipe.ex[base]) ? recipe.ex[base] : [700, 35, 55, 10];
+
+    let kbju;
+    let pMult = 1, fMult = 1;
+
+    if (isExactStored) {
+      kbju = recipe.ex[targetPlan].slice();
+    } else if (base === 1400 && targetPlan === 1600) {
+      pMult = 1.15; fMult = 1.20;
+      kbju = [baseKbju[0] + 100, Math.round(baseKbju[1] * 1.15), Math.round(baseKbju[2] * 1.16), baseKbju[3]];
+    } else if (base === 1600 && targetPlan === 1400) {
+      pMult = 0.87; fMult = 0.83;
+      kbju = [baseKbju[0] - 100, Math.round(baseKbju[1] * 0.87), Math.round(baseKbju[2] * 0.85), baseKbju[3]];
+    } else {
+      kbju = baseKbju.slice();
+    }
+
+    const scaledKbju = kbju.map(v => Math.round(v * mult));
+
+    const ings = (recipe.i || []).map(item => {
+      const name = item[0];
+      let qty = Number(item[1]) || 0;
+      const unit = item[2] || '';
+      const role = item[3] || 'v';
+      const qty1600 = item[4];
+
+      if (qty > 0) {
+        if (isExactStored && targetPlan === 1600 && qty1600 !== undefined && qty1600 !== null) {
+          qty = Number(qty1600);
+        } else if (!isExactStored) {
+          if (role === 'p') {
+            if (unit === 'шт') {
+              qty = Math.max(1, Math.round(qty));
+            } else {
+              qty = roundTo5(qty * pMult);
+            }
+          } else if (role === 'f') {
+            qty = roundTo1(qty * fMult);
+          }
+        }
+        qty = Math.round(qty * mult * 10) / 10;
+      }
+      return { name, qty, unit, role };
+    });
+
+    return { kbju: scaledKbju, ings, isExact: isExactPdf, base };
+  }
+
+  // Фильтрация рецептов
+  function matchesTokens(recipe, tokens) {
+    if (!tokens.length) return true;
+    const haystack = normalizeRu(recipe.t + ' ' + recipe.i.map(x => x[0]).join(' '));
+    const words = haystack.split(/[^а-яa-z0-9-]+/).filter(Boolean);
+    return tokens.every(tok => {
+      if (tok.raw.length <= 3) {
+        return haystack.indexOf(tok.raw) !== -1;
+      }
+      return words.some(w => w.indexOf(tok.stem) === 0 || w.indexOf(tok.raw) !== -1) || haystack.indexOf(tok.stem) !== -1;
+    });
+  }
+
+  function getFilteredRecipes(ignoreCategory) {
+    const all = getAllRecipes();
+    const tokens = parseQueryTokens(state.search);
+    return all.filter(r => {
+      if (!ignoreCategory && state.category !== 'Все' && r.c !== state.category) return false;
+      if (state.filters.dairyFree && !r.df) return false;
+      if (state.filters.offal && !r.of) return false;
+      if (state.filters.fav && state.favorites.indexOf(r.id) === -1) return false;
+      if (state.filters.custom && !r.isCustom && !r.isEdited) return false;
+      return matchesTokens(r, tokens);
+    });
+  }
+
+  // Подсветка совпадений на карточке
+  function highlightText(text, tokens) {
+    const safe = escapeHtml(text);
+    if (!tokens.length) return safe;
+    const stems = tokens.map(t => t.stem).filter(Boolean);
+    if (!stems.length) return safe;
+    const escapedStems = stems.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp('(' + escapedStems.join('|') + '[а-яa-z]*)', 'gi');
+    return safe.replace(re, '<span class="hl">$1</span>');
+  }
+
+  // Рендер быстрых чипов, категорий и фильтров
+  function renderControls() {
+    // Быстрые продукты
+    const qWrap = document.getElementById('quickChips');
+    qWrap.innerHTML = QUICK_PRODUCTS.map(p => {
+      const active = normalizeRu(state.search.trim()) === normalizeRu(p) ? ' active' : '';
+      return '<button type="button" class="chip' + active + '" data-quick="' + escapeHtml(p) + '">' + escapeHtml(p) + '</button>';
+    }).join('');
+
+    // Категории со счетчиками (учитывают поиск и доп. фильтры)
+    const baseFiltered = getFilteredRecipes(true);
+    const counts = { 'Все': baseFiltered.length };
+    CATEGORIES.slice(1).forEach(cat => counts[cat] = 0);
+    baseFiltered.forEach(r => { if (counts[r.c] !== undefined) counts[r.c]++; });
+
+    const cWrap = document.getElementById('categoryTabs');
+    cWrap.innerHTML = CATEGORIES.map(cat => {
+      const active = state.category === cat ? ' active' : '';
+      return '<button type="button" class="cat-tab' + active + '" data-cat="' + escapeHtml(cat) + '">' +
+        escapeHtml(cat) + ' <span class="cat-count">(' + (counts[cat] || 0) + ')</span></button>';
+    }).join('');
+
+    // Доп. фильтры
+    const fWrap = document.getElementById('filterChips');
+    fWrap.innerHTML = EXTRA_FILTERS.map(f => {
+      const active = state.filters[f.key] ? ' active' : '';
+      return '<button type="button" class="chip' + active + '" data-filter="' + f.key + '">' + escapeHtml(f.label) + '</button>';
+    }).join('');
+
+    // План
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.plan) === state.plan);
+    });
+    const planHints = {
+      1400: 'План: 1400 ккал (2 приема по ~700 ккал)',
+      1600: 'План: 1600 ккал (2 приема по ~800 ккал)'
+    };
+    document.getElementById('planHint').textContent = planHints[state.plan];
+    document.getElementById('totalBadge').textContent = getAllRecipes().length;
+  }
+
+  // Рендер сетки рецептов
+  function renderGrid() {
+    const list = getFilteredRecipes(false);
+    const tokens = parseQueryTokens(state.search);
+    const grid = document.getElementById('recipesGrid');
+    const empty = document.getElementById('emptyContainer');
+
+    document.getElementById('resultsInfo').textContent = 'Найдено рецептов: ' + list.length;
+
+    if (!list.length) {
+      grid.innerHTML = '';
+      if (state.category === 'Десерты и выпечка' && !state.search) {
+        empty.innerHTML =
+          '<div class="empty-state">' +
+            '<h3>В разделе «Десерты и выпечка» пока пусто</h3>' +
+            '<p>Добавьте свои любимые кето-десерты и выпечку без сахара.</p>' +
+            '<button type="button" class="btn-primary" id="btnAddFirstDessert">+ Добавить десерт</button>' +
+          '</div>';
+        const btn = document.getElementById('btnAddFirstDessert');
+        if (btn) btn.addEventListener('click', () => openEditor(null, 'Десерты и выпечка'));
+      } else {
+        empty.innerHTML =
+          '<div class="empty-state">' +
+            '<h3>Ничего не найдено</h3>' +
+            '<p>Попробуйте изменить запрос или сбросить активные фильтры.</p>' +
+            '<button type="button" class="btn-soft" id="btnResetFilters">Сбросить фильтры</button>' +
+          '</div>';
+        const btn = document.getElementById('btnResetFilters');
+        if (btn) btn.addEventListener('click', () => {
+          state.search = '';
+          state.category = 'Все';
+          state.filters = { dairyFree: false, offal: false, fav: false, custom: false };
+          document.getElementById('searchInput').value = '';
+          document.getElementById('searchClear').classList.remove('visible');
+          renderAll();
+        });
+      }
+      return;
+    }
+
+    empty.innerHTML = '';
+    const html = list.map(r => {
+      const calc = calcRecipeForPlan(r, state.plan, 1);
+      const isFav = state.favorites.indexOf(r.id) !== -1;
+      const srcBadge = calc.isExact
+        ? '<span class="badge badge-pdf">из PDF</span>'
+        : '<span class="badge badge-calc">кето-пересчет</span>';
+      const dfBadge = r.df ? '<span class="badge">без молочки</span>' : '';
+      const ofBadge = r.of ? '<span class="badge">субпродукты</span>' : '';
+      const grpBadge = r.src ? '<span class="badge">' + escapeHtml(r.src) + '</span>' : '';
+
+      let matchedHtml = '';
+      if (tokens.length) {
+        const matched = calc.ings.filter(ing => {
+          const low = normalizeRu(ing.name);
+          return tokens.some(tok => low.indexOf(tok.stem) !== -1 || low.indexOf(tok.raw) !== -1);
+        });
+        if (matched.length) {
+          matchedHtml = '<div class="matched-ings">Продукты: ' +
+            matched.map(m => highlightText(m.name, tokens)).join(', ') + '</div>';
+        }
+      }
+
+      return '<article class="recipe-card" data-id="' + escapeHtml(r.id) + '">' +
+        '<div class="card-top">' +
+          '<h2 class="card-title">' + highlightText(r.t, tokens) + '</h2>' +
+          '<button type="button" class="fav-btn' + (isFav ? ' active' : '') + '" data-fav="' + escapeHtml(r.id) + '" aria-label="Избранное">' + (isFav ? '♥' : '♡') + '</button>' +
+        '</div>' +
+        '<div class="badges">' +
+          '<span class="badge">' + escapeHtml(r.c) + '</span>' +
+          srcBadge + grpBadge + dfBadge + ofBadge +
+        '</div>' +
+        '<div class="kbju-row">' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[0] + '</strong><span>ккал</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[1] + ' г</strong><span>белки</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[2] + ' г</strong><span>жиры</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[3] + ' г</strong><span>углев.</span></div>' +
+        '</div>' +
+        matchedHtml +
+      '</article>';
+    }).join('');
+    grid.innerHTML = html;
+  }
+
+  function renderAll() {
+    renderControls();
+    renderGrid();
+    if (state.openId) renderDetail();
+  }
+
+  // Открытие и рендер экрана рецепта
+  function openRecipe(id, pushHistory) {
+    state.savedScroll = window.scrollY || document.documentElement.scrollTop || 0;
+    state.openId = id;
+    state.portion = 1;
+    state.checkedIngs = {};
+    renderDetail();
+    const overlay = document.getElementById('recipeOverlay');
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    if (pushHistory !== false && window.history && window.history.pushState) {
+      window.history.pushState({ recipeId: id }, '', '#recipe-' + encodeURIComponent(id));
+    }
+  }
+
+  function closeRecipe(fromPopState) {
+    if (!state.openId) return;
+    state.openId = null;
+    const overlay = document.getElementById('recipeOverlay');
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    window.scrollTo(0, state.savedScroll);
+    if (!fromPopState && window.history && window.history.state && window.history.state.recipeId) {
+      window.history.back();
+    }
+  }
+
+  function renderDetail() {
+    const r = getAllRecipes().find(x => x.id === state.openId);
+    if (!r) { closeRecipe(true); return; }
+
+    const calc = calcRecipeForPlan(r, state.plan, state.portion);
+    const isFav = state.favorites.indexOf(r.id) !== -1;
+
+    const favBtn = document.getElementById('detailFavBtn');
+    favBtn.classList.toggle('active', isFav);
+    favBtn.textContent = isFav ? '♥' : '♡';
+
+    document.getElementById('detailDeleteBtn').style.display = r.isCustom ? 'inline-flex' : 'none';
+    document.getElementById('detailResetBtn').style.display = r.isEdited ? 'inline-flex' : 'none';
+
+    const noteText = calc.isExact
+      ? 'Точные граммовки и КБЖУ из вашего PDF-меню на ' + state.plan + ' ккал.'
+      : (r.src && state.plan === 1400
+          ? 'Пересчитанная рецептура на 1400 ккал (' + r.src + '): овощи сохранены, жиры и белки адаптированы под ~700 ккал за прием.'
+          : 'Кето-пересчет на ' + state.plan + ' ккал: овощи и углеводы фиксированы, скорректированы белки и жиры.');
+
+    const body = document.getElementById('detailBody');
+    body.innerHTML =
+      '<h2 class="detail-title">' + escapeHtml(r.t) + '</h2>' +
+      '<div class="badges">' +
+        '<span class="badge">' + escapeHtml(r.c) + '</span>' +
+        (calc.isExact ? '<span class="badge badge-pdf">из PDF</span>' : '<span class="badge badge-calc">кето-пересчет</span>') +
+        (r.src ? '<span class="badge">' + escapeHtml(r.src) + '</span>' : '') +
+        (r.df ? '<span class="badge">без молочки</span>' : '') +
+        (r.of ? '<span class="badge">субпродукты</span>' : '') +
+      '</div>' +
+      '<div class="detail-controls">' +
+        '<div class="plan-switcher">' +
+          [1400, 1600].map(p => '<button type="button" class="plan-btn' + (state.plan === p ? ' active' : '') + '" data-detail-plan="' + p + '">' + p + ' ккал</button>').join('') +
+        '</div>' +
+        '<div class="portion-group">' +
+          '<span style="font-size:13px;color:var(--text-muted);margin-right:4px;">Порции:</span>' +
+          [1, 2, 3, 4].map(m => '<button type="button" class="portion-btn' + (state.portion === m ? ' active' : '') + '" data-portion="' + m + '">×' + m + '</button>').join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<div class="kbju-row">' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[0] + '</strong><span>ккал</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[1] + ' г</strong><span>белки</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[2] + ' г</strong><span>жиры</span></div>' +
+          '<div class="kbju-cell"><strong>' + calc.kbju[3] + ' г</strong><span>углеводы</span></div>' +
+        '</div>' +
+        '<div class="calc-note">' + escapeHtml(noteText) + '</div>' +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<h3>Ингредиенты (нажимайте, чтобы отметить)</h3>' +
+        '<ul class="ing-list">' +
+          calc.ings.map((ing, idx) => {
+            const checked = Boolean(state.checkedIngs[idx]);
+            const qtyStr = ing.qty > 0 ? (ing.qty + ' ' + ing.unit) : ing.unit;
+            return '<li class="ing-item' + (checked ? ' checked' : '') + '" data-ing-idx="' + idx + '">' +
+              '<span class="ing-check">' + (checked ? '✓' : '') + '</span>' +
+              '<span>' + escapeHtml(ing.name) + '</span>' +
+              '<span class="ing-qty">' + escapeHtml(qtyStr) + '</span>' +
+            '</li>';
+          }).join('') +
+        '</ul>' +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<h3>Приготовление</h3>' +
+        '<ol class="steps-list">' +
+          (r.s || []).map(st => '<li>' + escapeHtml(st) + '</li>').join('') +
+        '</ol>' +
+      '</div>';
+  }
+
+  // Редактор рецептов
+  function addIngEditorRow(name, qty, unit, role) {
+    const wrap = document.getElementById('ingEditorList');
+    const row = document.createElement('div');
+    row.className = 'ing-editor-row';
+    row.innerHTML =
+      '<input type="text" class="ie-name" placeholder="Продукт" value="' + escapeHtml(name || '') + '" required>' +
+      '<input type="number" step="0.1" class="ie-qty" placeholder="Кол-во" value="' + (qty || '') + '">' +
+      '<input type="text" class="ie-unit" placeholder="г/шт" value="' + escapeHtml(unit || 'г') + '">' +
+      '<select class="ie-role">' +
+        '<option value="p"' + (role === 'p' ? ' selected' : '') + '>белок</option>' +
+        '<option value="f"' + (role === 'f' ? ' selected' : '') + '>жир</option>' +
+        '<option value="v"' + (role === 'v' || !role ? ' selected' : '') + '>овощи/спец.</option>' +
+      '</select>' +
+      '<button type="button" class="btn-danger ie-del" style="padding:6px;">×</button>';
+    row.querySelector('.ie-del').addEventListener('click', () => row.remove());
+    wrap.appendChild(row);
+  }
+
+  function openEditor(recipe, defaultCategory) {
+    const modal = document.getElementById('editorModal');
+    document.getElementById('ingEditorList').innerHTML = '';
+    if (recipe) {
+      document.getElementById('editorTitle').textContent = 'Редактировать рецепт';
+      document.getElementById('editId').value = recipe.id;
+      document.getElementById('fTitle').value = recipe.t;
+      document.getElementById('fCat').value = recipe.c;
+      document.getElementById('fBase').value = recipe.b === 1600 ? '1600' : '1400';
+      document.getElementById('fDairyFree').checked = Boolean(recipe.df);
+      document.getElementById('fOffal').checked = Boolean(recipe.of);
+      const kb = (recipe.ex && recipe.ex[recipe.b]) ? recipe.ex[recipe.b] : [700, 35, 55, 10];
+      document.getElementById('fKcal').value = kb[0];
+      document.getElementById('fProt').value = kb[1];
+      document.getElementById('fFat').value = kb[2];
+      document.getElementById('fCarb').value = kb[3];
+      (recipe.i || []).forEach(it => addIngEditorRow(it[0], it[1], it[2], it[3]));
+      document.getElementById('fSteps').value = (recipe.s || []).join('\n');
+    } else {
+      document.getElementById('editorTitle').textContent = 'Новый рецепт';
+      document.getElementById('editId').value = '';
+      document.getElementById('fTitle').value = '';
+      document.getElementById('fCat').value = defaultCategory || 'Горячие блюда';
+      document.getElementById('fBase').value = '1400';
+      document.getElementById('fDairyFree').checked = true;
+      document.getElementById('fOffal').checked = false;
+      document.getElementById('fKcal').value = 700;
+      document.getElementById('fProt').value = 35;
+      document.getElementById('fFat').value = 55;
+      document.getElementById('fCarb').value = 10;
+      addIngEditorRow('', '', 'г', 'p');
+      addIngEditorRow('', '', 'г', 'f');
+      addIngEditorRow('', '', 'г', 'v');
+      document.getElementById('fSteps').value = '';
+    }
+    modal.classList.add('open');
+  }
+
+  function closeEditor() {
+    document.getElementById('editorModal').classList.remove('open');
+  }
+
+  // Модалка подтверждения
+  let confirmCallback = null;
+  function askConfirm(title, text, onYes) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmText').textContent = text;
+    confirmCallback = onYes;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  // Тост
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // Экспорт и Импорт JSON
+  function exportJson() {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      favorites: state.favorites,
+      customRecipes: state.customRecipes,
+      editedBuiltIn: state.editedBuiltIn
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'keto-recipes-backup-' + dateStr + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Резервная копия сохранена');
+  }
+
+  function validateRecipeObj(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (typeof obj.t !== 'string' || !obj.t.trim()) return false;
+    if (typeof obj.c !== 'string') return false;
+    if (!Array.isArray(obj.i) || !Array.isArray(obj.s)) return false;
+    return true;
+  }
+
+  function handleImport(mode) {
+    const input = document.getElementById('importFile');
+    const file = input.files && input.files[0];
+    if (!file) { showToast('Выберите JSON-файл'); return; }
+    const reader = new FileReader();
+    reader.onload = function() {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (!data || typeof data !== 'object') throw new Error('Неверный формат');
+        const incomingCustom = Array.isArray(data.customRecipes) ? data.customRecipes.filter(validateRecipeObj) : [];
+        const incomingFavs = Array.isArray(data.favorites) ? data.favorites.filter(x => typeof x === 'string') : [];
+        const incomingEdited = (data.editedBuiltIn && typeof data.editedBuiltIn === 'object') ? data.editedBuiltIn : {};
+
+        if (mode === 'replace') {
+          state.customRecipes = incomingCustom;
+          state.favorites = incomingFavs;
+          state.editedBuiltIn = {};
+          Object.keys(incomingEdited).forEach(k => {
+            if (validateRecipeObj(incomingEdited[k])) state.editedBuiltIn[k] = incomingEdited[k];
+          });
+        } else {
+          const existingIds = new Set(state.customRecipes.map(r => r.id));
+          incomingCustom.forEach(r => {
+            if (!existingIds.has(r.id)) state.customRecipes.push(r);
+          });
+          incomingFavs.forEach(id => {
+            if (state.favorites.indexOf(id) === -1) state.favorites.push(id);
+          });
+          Object.keys(incomingEdited).forEach(k => {
+            if (validateRecipeObj(incomingEdited[k])) state.editedBuiltIn[k] = incomingEdited[k];
+          });
+        }
+        saveState();
+        document.getElementById('importModal').classList.remove('open');
+        input.value = '';
+        renderAll();
+        showToast('База успешно загружена');
+      } catch (err) {
+        showToast('Ошибка: файл поврежден или имеет неверный формат');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Привязка событий
+  function bindEvents() {
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById('btnAddRecipe').addEventListener('click', () => openEditor(null));
+    document.getElementById('btnExport').addEventListener('click', exportJson);
+    document.getElementById('btnImport').addEventListener('click', () => {
+      document.getElementById('importModal').classList.add('open');
+    });
+    document.getElementById('importClose').addEventListener('click', () => {
+      document.getElementById('importModal').classList.remove('open');
+    });
+    document.getElementById('btnImportMerge').addEventListener('click', () => handleImport('merge'));
+    document.getElementById('btnImportReplace').addEventListener('click', () => handleImport('replace'));
+
+    // Переключатель калорийности в шапке
+    document.querySelectorAll('.sticky-header .plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.plan = Number(btn.dataset.plan);
+        renderAll();
+      });
+    });
+
+    // Поиск
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      searchClear.classList.toggle('visible', Boolean(state.search));
+      renderAll();
+    });
+    searchClear.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      searchInput.focus();
+      renderAll();
+    });
+
+    // Делегирование кликов по чипам и категориям
+    document.getElementById('quickChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-quick]');
+      if (!btn) return;
+      const val = btn.dataset.quick;
+      state.search = normalizeRu(state.search.trim()) === normalizeRu(val) ? '' : val;
+      searchInput.value = state.search;
+      searchClear.classList.toggle('visible', Boolean(state.search));
+      renderAll();
+    });
+
+    document.getElementById('categoryTabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderAll();
+    });
+
+    document.getElementById('filterChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      const key = btn.dataset.filter;
+      state.filters[key] = !state.filters[key];
+      renderAll();
+    });
+
+    // Клики по карточкам и сердечкам
+    document.getElementById('recipesGrid').addEventListener('click', e => {
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(favBtn.dataset.fav);
+        return;
+      }
+      const card = e.target.closest('.recipe-card');
+      if (card) openRecipe(card.dataset.id, true);
+    });
+
+    // Экран рецепта
+    document.getElementById('btnBackToList').addEventListener('click', () => closeRecipe(false));
+    document.getElementById('detailFavBtn').addEventListener('click', () => {
+      if (state.openId) toggleFav(state.openId);
+    });
+    document.getElementById('detailEditBtn').addEventListener('click', () => {
+      const r = getAllRecipes().find(x => x.id === state.openId);
+      if (r) openEditor(r);
+    });
+    document.getElementById('detailDeleteBtn').addEventListener('click', () => {
+      const id = state.openId;
+      askConfirm('Удалить рецепт?', 'Рецепт будет удален из вашей локальной базы.', () => {
+        state.customRecipes = state.customRecipes.filter(r => r.id !== id);
+        state.favorites = state.favorites.filter(f => f !== id);
+        saveState();
+        closeRecipe(false);
+        renderAll();
+        showToast('Рецепт удален');
+      });
+    });
+    document.getElementById('detailResetBtn').addEventListener('click', () => {
+      const id = state.openId;
+      askConfirm('Сбросить изменения?', 'Рецепт вернется к исходному варианту из PDF.', () => {
+        delete state.editedBuiltIn[id];
+        saveState();
+        renderAll();
+        showToast('Исходный рецепт восстановлен');
+      });
+    });
+
+    document.getElementById('detailBody').addEventListener('click', e => {
+      const pBtn = e.target.closest('[data-detail-plan]');
+      if (pBtn) {
+        state.plan = Number(pBtn.dataset.detailPlan);
+        renderAll();
+        return;
+      }
+      const mBtn = e.target.closest('[data-portion]');
+      if (mBtn) {
+        state.portion = Number(mBtn.dataset.portion);
+        renderDetail();
+        return;
+      }
+      const ingItem = e.target.closest('[data-ing-idx]');
+      if (ingItem) {
+        const idx = ingItem.dataset.ingIdx;
+        state.checkedIngs[idx] = !state.checkedIngs[idx];
+        renderDetail();
+      }
+    });
+
+    // Форма рецепта
+    document.getElementById('editorClose').addEventListener('click', closeEditor);
+    document.getElementById('editorCancel').addEventListener('click', closeEditor);
+    document.getElementById('btnAddIngRow').addEventListener('click', () => addIngEditorRow('', '', 'г', 'v'));
+    document.getElementById('recipeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const base = Number(document.getElementById('fBase').value);
+      const kbju = [
+        Number(document.getElementById('fKcal').value) || 700,
+        Number(document.getElementById('fProt').value) || 35,
+        Number(document.getElementById('fFat').value) || 55,
+        Number(document.getElementById('fCarb').value) || 10
+      ];
+      const ings = [];
+      document.querySelectorAll('#ingEditorList .ing-editor-row').forEach(row => {
+        const name = row.querySelector('.ie-name').value.trim();
+        if (!name) return;
+        const qty = Number(row.querySelector('.ie-qty').value) || 0;
+        const unit = row.querySelector('.ie-unit').value.trim() || (qty ? 'г' : 'по вкусу');
+        const role = row.querySelector('.ie-role').value;
+        ings.push([name, qty, unit, role]);
+      });
+      const steps = document.getElementById('fSteps').value
+        .split('\n')
+        .map(s => s.replace(/^\d+[\).\s]+/, '').trim())
+        .filter(Boolean);
+
+      const obj = {
+        id: id || ('u_' + Date.now()),
+        t: document.getElementById('fTitle').value.trim(),
+        c: document.getElementById('fCat').value,
+        df: document.getElementById('fDairyFree').checked,
+        of: document.getElementById('fOffal').checked,
+        b: base,
+        ex: { [base]: kbju },
+        i: ings,
+        s: steps
+      };
+
+      const isBuiltIn = BUILT_IN_RECIPES.some(r => r.id === obj.id);
+      if (isBuiltIn) {
+        state.editedBuiltIn[obj.id] = obj;
+      } else {
+        const idx = state.customRecipes.findIndex(r => r.id === obj.id);
+        if (idx >= 0) state.customRecipes[idx] = obj;
+        else state.customRecipes.unshift(obj);
+      }
+
+      saveState();
+      closeEditor();
+      renderAll();
+      showToast('Рецепт сохранен');
+    });
+
+    // Подтверждение
+    document.getElementById('confirmNo').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('open');
+      confirmCallback = null;
+    });
+    document.getElementById('confirmYes').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('open');
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    });
+
+    // Кнопка Наверх
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', (window.scrollY || 0) > 350);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Жест / кнопка Назад в браузере
+    window.addEventListener('popstate', () => {
+      if (state.openId) closeRecipe(true);
+    });
+  }
+
+  function toggleFav(id) {
+    const idx = state.favorites.indexOf(id);
+    if (idx === -1) state.favorites.push(id);
+    else state.favorites.splice(idx, 1);
+    saveState();
+    renderAll();
+  }
+
+  // Старт
+  loadState();
+  bindEvents();
+  renderAll();
+})();
+</script>
+</body>
+</html>
